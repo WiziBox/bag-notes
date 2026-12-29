@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>엔비교 일본·한국 가격</title>
-<meta name="claude:search" content="비공식 가격 비교 페이지. 루이비통·구찌·에르메스·셀린느 가방, 랄프로렌, 꼼데가르송, 애플의 일본 가격과 한국 가격을 카드로 나란히 보여주고, 한국 입국 세금까지 넣어 어느 쪽이 싼지 계산한다. 검색, 브랜드·가방 종류 필터, 금액·비율 정렬, 찜 목록, 가격 입력, 사진 넣기가 있다. 밝은 배경에 가방 그림 카드가 격자로 놓인다. Japan vs Korea bag price comparison and wishlist.">
+<meta name="claude:search" content="비공식 가격 비교 페이지. 루이비통·구찌·에르메스·셀린느 가방, 랄프로렌, 꼼데가르송, 애플의 일본 가격과 한국 가격을 카드로 나란히 보여주고, 한국 입국 세금까지 넣어 어느 쪽이 싼지 계산한다. 검색, 브랜드·가방 종류 필터, 금액·비율 정렬, 찜 목록, 가격 입력, 사진 넣기가 있다. 밝은 배경에 가방 그림 카드가 격자로 놓인다. 우메다 매장 4곳의 중고 루이비통 목록도 있다. Japan vs Korea bag price comparison and wishlist.">
 <style>
 :root{color-scheme:light;--bg:#f6f5f1;--card:#fff;--ink:#1d2233;--sub:#6b7080;--line:#e4e2da;--acc:#2f4bd8;--good:#0a7a52;--bad:#b4471f}
 *{box-sizing:border-box}
@@ -50,7 +50,7 @@ dialog .foot{display:flex;justify-content:space-between;align-items:center;gap:8
 .find{position:sticky;top:0;z-index:4;display:flex;gap:8px;padding:10px 0;background:var(--bg)}.find input{flex:1;min-width:0}
 .find button,.brands button,.chips button{border:1px solid var(--line);background:var(--card);cursor:pointer;border-radius:10px}
 .find button{padding:0 14px;font-weight:700;white-space:nowrap}
-.brands{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px}.brands button{min-height:44px;padding:4px 2px;font-weight:700}
+.brands{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.brands button{min-height:44px;padding:4px 2px;font-weight:700}
 .brands small,.chips small{font-weight:400;opacity:.7}
 .chips{display:flex;gap:6px;overflow-x:auto;padding:10px 0 12px}.chips button{flex:none;border-radius:999px;padding:7px 13px;font-size:14px}
 .find [aria-pressed=true],.brands [aria-pressed=true],.chips [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
@@ -68,18 +68,24 @@ dialog .foot{display:flex;justify-content:space-between;align-items:center;gap:8
 .gap{border-bottom:1px solid var(--line)}.gap .v{font-weight:700}.pct{display:inline-block;border-radius:6px;padding:0 6px;margin-left:4px;color:#fff;font-size:13px}.good .pct{background:var(--good)}.bad .pct{background:var(--bad)}.guess .pct{background:#777b88}
 .links{margin-top:6px}.edit{font-size:13px;color:var(--sub);margin-top:4px}.edit summary{cursor:pointer;padding:4px 0}.edit label{color:var(--ink);padding:4px 0;border:0}
 [hidden]{display:none!important}.out{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:12px}.row s{color:var(--sub)}.out{min-width:0}.out .row{flex-wrap:wrap}.out .row .v{margin-left:auto}.out .row b{white-space:normal;overflow-wrap:anywhere}.brands+.chips[hidden]~.checks{margin-top:12px}
-@media(max-width:560px){.brands{grid-template-columns:repeat(3,minmax(0,1fr))}.wrap{padding:16px 12px 60px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 10px}.row{font-size:13px;gap:4px}.row small{display:block}.brands button{font-size:14px}.brands small{display:block;line-height:1.1}.card label input{width:92px;font-size:16px}.pct{margin:2px 0 0}.links a{font-size:12px;padding:7px 2px}.gap .v{font-size:12.5px}}
+.code{border:0;background:none;padding:4px 0;font-size:inherit;text-decoration:underline dotted;cursor:pointer}.shops{list-style:none;margin:8px 0;padding:0;display:grid;gap:8px 16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}.shops b{display:block}
+@media(max-width:560px){.brands{grid-template-columns:repeat(4,minmax(0,1fr))}.brands [data-tab=outlet],.brands [data-tab=used]{grid-column:span 2}.wrap{padding:16px 12px 60px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 10px}.row{font-size:13px;gap:4px}.row small{display:block}.brands button{font-size:13px;letter-spacing:-.4px;white-space:nowrap}.brands small{display:block;line-height:1.1}.card label input{width:92px;font-size:16px}.pct{margin:2px 0 0}.links a{font-size:12px;padding:7px 2px}.gap .v{font-size:12.5px}}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header><h1>엔비교</h1><p>명품 가방, 랄프로렌, 꼼데가르송, 애플. 일본과 한국 중 어디가 싼지 비교해요.</p></header>
+  <header><h1>엔비교</h1><p>명품 가방, 랄프로렌, 꼼데가르송, 애플. 일본과 한국 중 어디가 싼지 비교해요. 우메다 중고 루이비통도 있어요.</p></header>
   <div class="find"><input id="q" type="search" placeholder="상품명·품번 검색" aria-label="상품 검색"><button type="button" id="wishTab"></button></div>
   <div class="brands" id="tabs" role="group" aria-label="브랜드"></div>
   <div class="chips" id="kinds" role="group" aria-label="가방 종류"></div>
   <div class="bar" id="sortbar">
     <label>정렬 <select id="sort"><option value="">기본</option><option value="save">한국보다 싼 순 (금액)</option><option value="ratio">한국보다 싼 순 (비율)</option><option value="low">일본 가격 낮은 순</option></select></label>
     <label>성별 <select id="sex"><option value="">전체</option><option value="w">여성</option><option value="m">남성</option></select></label>
+  </div>
+  <div class="bar" id="usedbar" hidden>
+    <label>정렬 <select id="usort"><option value="">낮은 가격순</option><option value="high">높은 가격순</option><option value="name">모델명순</option></select></label>
+    <label>가격 상한 <select id="umax"><option value="">제한 없음</option><option value="100000">10만 엔</option><option value="150000">15만 엔</option><option value="200000">20만 엔</option><option value="250000">25만 엔</option><option value="300000">30만 엔</option></select></label>
+    <label>상태 <select id="ugrade"><option value="">전체</option><option value="1">양호·A급만</option></select></label>
   </div>
   <div class="bar checks">
     <label><input id="duty" type="checkbox" checked> 한국 입국 세금 포함</label>
@@ -90,7 +96,7 @@ dialog .foot{display:flex;justify-content:space-between;align-items:center;gap:8
     <div class="bar"><label>100엔 = <input id="rate" type="number" min="1" step="1" value="825">원</label>
     <label>1달러 = <input id="usd" type="number" min="1" step="1" value="1340">원</label>
     <label><input id="declare" type="checkbox" checked> 자진신고 감면</label></div>
-    <p><b>가격:</b> 브랜드와 관계없는 비공식 페이지예요. 모두 2026년 12월 27일에 각 브랜드의 일본·한국 공식몰에서 확인한 가격이에요. 꼼데가르송만 달라요. 한국은 공식 판매처 SSF샵 가격이고, 일본은 팬 사이트가 정리한 정가(2026년 10월 16일)예요. 공식몰에 없는 가격은 "가격 없음"으로 뒀어요. 가격은 바뀔 수 있으니 사기 전에 공식몰에서 꼭 확인하세요.</p>
+    <p><b>가격:</b> 브랜드와 관계없는 비공식 페이지예요. 아울렛과 중고를 뺀 상품은 2026년 12월 27일에 각 브랜드의 일본·한국 공식몰에서 확인한 가격이에요. 꼼데가르송만 달라요. 한국은 공식 판매처 SSF샵 가격이고, 일본은 팬 사이트가 정리한 정가(2026년 10월 16일)예요. 공식몰에 없는 가격은 "가격 없음"으로 뒀어요. 가격은 바뀔 수 있으니 사기 전에 공식몰에서 꼭 확인하세요.</p>
     <p><b>세금 (추정):</b> 1인이 일본에서 새 가방을 산다고 가정해요. 일본에서 낸 값에서 면세 800달러를 빼고, 남은 금액이 192만 3천원 이하면 15%, 넘으면 28만 8,450원 + 초과분의 45%예요. 랄프로렌과 꼼데가르송(옷·신발)은 18%, 애플은 부가세 10%만으로 계산했는데 애플 세율은 공식 자료로 확인하지 못한 추정이에요. 자진신고하면 세금의 30%(최대 20만원)를 덜어요. 실제 세액은 세관 환율과 판정에 따라 달라요.</p>
     <p><b>면세 환급 (추정):</b> 일본 소비세 10%를 돌려받은 값이고, 수수료는 빼지 않았어요. 2026년 11월부터는 매장에서 세금을 내고 출국할 때 공항에서 돌려받아요. 애플은 면세 판매 여부를 확인하지 못해 환급을 넣지 않았어요.</p>
     <p><b>사진:</b> 각 브랜드 공식몰(꼼데가르송은 SSF샵)에서 불러와요. 안 열리면 종류만 나타낸 그림이 보여요. 직접 넣은 사진과 가격은 이 브라우저에만 저장돼요.</p>
@@ -98,6 +104,9 @@ dialog .foot{display:flex;justify-content:space-between;align-items:center;gap:8
   <div class="notice" id="outinfo" hidden><p><b>아울렛 가격은 참고만 하세요.</b> 공식 가격표가 없어서 일본 블로그와 중고업체 기사에 나온 값을 모았어요. 같은 상품이 지금 있다는 보장은 없어요.</p>
     <p><b>셀린느:</b> 고텐바·기사라즈에서 본 가격이고, 고베산다는 기간 한정 매장이에요. 가방은 보통 20~35% 할인이에요.</p>
     <p><b>구찌:</b> 고텐바·기사라즈(임시 매장)·가루이자와·고베산다 4곳. 2026년 11월 기사에서는 가방이 30% 정도 할인이라고 해요. 아래 구찌 가격은 2025년 글 하나에서 나온 대략적인 범위라 셀린느보다 덜 정확해요. 정가로 파는 상품도 섞여 있으니 가격표의 "No Discount"를 확인하세요.</p></div>
+  <div class="notice" id="usedinfo" hidden><p><b>매장에 가기 전에 상품번호로 전화해서 확인하세요.</b> 우메다 매장 4곳의 온라인 재고에 있던 루이비통이고, 2026년 12월 29일 오후 기준이에요. 하나뿐인 물건이라 먼저 팔릴 수 있어요.</p>
+    <p>상태는 매장마다 매기는 기준이 달라요. 면세가 되는지는 매장에 물어보세요. "새 상품"은 형번이 같은 상품의 일본 공식몰 가격이에요. 카인드오루와 Raum은 사진 대신 종류만 나타낸 그림이 보이니, 실제 모습은 매장 페이지에서 확인하세요.</p>
+    <details><summary>매장 위치와 연말연시 영업시간</summary><ul class="shops" id="shops"></ul></details></div>
   <p class="count" id="count" role="status"></p>
   <div class="summary" id="summary" hidden></div>
   <main class="grid" id="grid"></main>
@@ -121,6 +130,258 @@ const TAX = 0.1; // 일본 소비세
 // 가방이 아닌 브랜드의 입국 세율: 의류·신발 18%, 애플은 관세 0% + 부가세 10%로 추정
 const RATES = { rl: 0.18, cdg: 0.18, ap: 0.10 };
 // 아울렛 목격 가격 (was: 정가, lo~hi: 아울렛 가격, 엔). 재고와 가격은 계속 바뀜
+const STORES = {
+  K: { n: "코메효 우메다점", a: "芝田2-2-1 OSAKA UK·GATE 1~3F", t: "06-6375-0388", h: "11:00~20:00, 12/31은 18:00까지, 1/1 휴무", u: i => `https://komehyo.jp/product/${i}/` },
+  B: { n: "브랜드오프 오사카우메다점", a: "芝田2-2-5", t: "06-6371-0333", h: "11:00~20:00, 12/31은 18:00까지, 1/1 휴무", u: i => `https://www.brandoff-store.com/Form/Product/ProductDetail.aspx?pid=${i}` },
+  D: { n: "카인드오루 우메다점", a: "茶屋町15-9 クロス茶屋町 1F", t: "06-6131-8377", h: "11:00~20:00, 12/31은 18:00까지, 1/1 휴무", u: i => `https://shop.kind.co.jp/products/${i}` },
+  R: { n: "Raum Vintage 루쿠아1100", a: "LUCUA1100 8F", t: "", h: "루쿠아 기준 12/31은 18:00까지, 1/1 휴관, 1/2는 10:30~20:30", u: i => `https://ibq.raumvintage.jp/items/${i}` },
+};
+// 중고 루이비통: s 매장, jpy 매장 가격, st 매장이 매긴 상태
+const USED = [
+  {"id": "8005002181803", "s": "D", "ko": "LV 에어로그램 시티 키폴 누아르", "ja": "LVアエログラム シティキーポル ノワール", "code": "M59255", "kind": "숄더", "shape": "flap", "jpy": 165660, "st": "사용감·금구 색 벗겨짐", "img": ""},
+  {"id": "8006001551895", "s": "D", "ko": "도핀 MINI", "ja": "ドーフィーヌMINI", "code": "M45959", "kind": "숄더", "shape": "flap", "jpy": 198660, "st": "A급", "img": ""},
+  {"id": "8005002148240", "s": "D", "ko": "범백 보스포르", "ja": "バム ・ボスフォール", "code": "M40108", "kind": "범백", "shape": "bum", "jpy": 143660, "st": "가벼운 사용감", "img": ""},
+  {"id": "8005002147885", "s": "D", "ko": "모노그램 마카사르 조쉬 백팩", "ja": "モノグラム マカサー ジョッシュ", "code": "M41530", "kind": "", "shape": "dome", "jpy": 220660, "st": "", "img": ""},
+  {"id": "8005002148233", "s": "D", "ko": "맨해튼 GM", "ja": "マンハッタンGM", "code": "M40025", "kind": "핸드", "shape": "dome", "jpy": 165660, "st": "", "img": ""},
+  {"id": "8005002120345", "s": "D", "ko": "트리오 메신저", "ja": "トリオ・メッセンジャー", "code": "M28628", "kind": "숄더", "shape": "flap", "jpy": 308660, "st": "", "img": ""},
+  {"id": "8005002121571", "s": "D", "ko": "LV 프렌즈 소프트 트렁크 폰박스", "ja": "LVフレンズ ソフトトランク フォーンボックス", "code": "M80144", "kind": "숄더", "shape": "flap", "jpy": 154660, "st": "", "img": ""},
+  {"id": "8005002101979", "s": "D", "ko": "말리 반둘리에", "ja": "マルリーバンドリエール", "code": "M51828", "kind": "숄더", "shape": "flap", "jpy": 66660, "st": "", "img": ""},
+  {"id": "8005002071890", "s": "D", "ko": "모노그램 포쉐트 트윈 GM", "ja": "モノグラム ポシェットツインGM", "code": "M51852", "kind": "숄더", "shape": "flap", "jpy": 66660, "st": "내부 얼룩", "img": ""},
+  {"id": "8005002051625", "s": "D", "ko": "미에 디스토티드 시티 키폴", "ja": "ミエ ディストーテッド シティ キーポル", "code": "M57417", "kind": "숄더", "shape": "flap", "jpy": 253660, "st": "", "img": ""},
+  {"id": "8039001671454", "s": "D", "ko": "네버풀 GM 무라카미 MOCA 한정", "ja": "ネヴァーフルGM 村上隆 MOCA限定コレクション", "code": "M95561", "kind": "토트", "shape": "tote", "jpy": 319660, "st": "", "img": ""},
+  {"id": "8005002044825", "s": "D", "ko": "코스메틱 파우치", "ja": "ポシェット・コスメティックポーチ", "code": "N60024", "kind": "", "shape": "pouch", "jpy": 35860, "st": "", "img": ""},
+  {"id": "8005002023103", "s": "D", "ko": "렉싱턴 모노그램", "ja": "レキシントンモノグラム柄", "code": "M91010", "kind": "핸드", "shape": "dome", "jpy": 165660, "st": "", "img": ""},
+  {"id": "8039001603134", "s": "D", "ko": "네버풀 MM 패치스", "ja": "ネヴァーフルMM パッチーズ", "code": "M43988", "kind": "토트", "shape": "tote", "jpy": 198660, "st": "가죽 태닝·오염", "img": ""},
+  {"id": "8039001603196", "s": "D", "ko": "소뮈르 30", "ja": "ソミュール30", "code": "M42256", "kind": "숄더", "shape": "flap", "jpy": 72160, "st": "", "img": ""},
+  {"id": "8039001603004", "s": "D", "ko": "나일", "ja": "ナイル", "code": "M45244", "kind": "숄더", "shape": "flap", "jpy": 77660, "st": "", "img": ""},
+  {"id": "8039001602991", "s": "D", "ko": "마렐 백팩", "ja": "マレルサックアド", "code": "M51158", "kind": "숄더", "shape": "flap", "jpy": 88660, "st": "", "img": ""},
+  {"id": "8039001532656", "s": "D", "ko": "트루스 메이크업 파우치", "ja": "トゥルース メイクアップポーチ", "code": "N51982", "kind": "", "shape": "pouch", "jpy": 55660, "st": "", "img": ""},
+  {"id": "8005001966319", "s": "D", "ko": "LV 에어로그램 테이크오프 백팩", "ja": "LVアエログラム テイクオフ", "code": "M57079", "kind": "숄더", "shape": "flap", "jpy": 220660, "st": "", "img": ""},
+  {"id": "230-001-116-6879", "s": "K", "ko": "LV 에스칼 네오노에", "ja": "LVエスカル ネオ ノエ", "code": "M45126", "kind": "숄더", "shape": "flap", "jpy": 250000, "st": "A급", "img": "https://img.komehyo.jp/contents/images/goods/0bb/2300011166879_1_b.jpg"},
+  {"id": "230-001-109-3946", "s": "K", "ko": "에피 그르넬 PM", "ja": "エピ グルネル PM", "code": "M53694", "kind": "", "shape": "dome", "jpy": 250000, "st": "A급", "img": "https://img.komehyo.jp/contents/images/goods/248/2300011093946_1_b.jpg"},
+  {"id": "230-001-102-0270", "s": "K", "ko": "에피 데님 클뤼니 BB", "ja": "エピ デニム クリュニーBB", "code": "M51392", "kind": "", "shape": "dome", "jpy": 160000, "st": "A급", "img": "https://img.komehyo.jp/contents/images/goods/431/2300011020270_1_b.jpg"},
+  {"id": "230-001-107-8271", "s": "K", "ko": "에피 녹턴 PM", "ja": "エピ ノクターン PM", "code": "M5218A", "kind": "숄더", "shape": "flap", "jpy": 100000, "st": "A급", "img": "https://img.komehyo.jp/contents/images/goods/69f/2300011078271_1_b.jpg"},
+  {"id": "270-004-472-8776", "s": "K", "ko": "모노그램 스피디 소프트 30", "ja": "モノグラム スピーディ ソフト 30cm", "code": "M11945", "kind": "보스턴", "shape": "boston", "jpy": 450000, "st": "A급", "img": "https://img.komehyo.jp/contents/images/goods/72f/2700044728776_1_b.jpg"},
+  {"id": "230-001-114-0015", "s": "K", "ko": "모노그램 미니 스피디", "ja": "モノグラム ミニ スピーディ", "code": "M41534", "kind": "보스턴", "shape": "boston", "jpy": 160000, "st": "A급", "img": "https://img.komehyo.jp/contents/images/goods/0ce/2300011140015_1_b.jpg"},
+  {"id": "230-001-095-6204", "s": "K", "ko": "S락 버티컬 웨어러블 월렛", "ja": "Sロック ヴェルティカル ウエアラブル ウォレット", "code": "M82568", "kind": "숄더", "shape": "flap", "jpy": 250000, "st": "A급", "img": "https://img.komehyo.jp/contents/images/goods/940/2300010956204_1_b.jpg"},
+  {"id": "230-001-110-3515", "s": "K", "ko": "모노그램 앙프렝트 포쉐트 메티스 MM", "ja": "モノグラム アンプラント ポシェット メティス MM", "code": "M44071", "kind": "", "shape": "pouch", "jpy": 300000, "st": "A급", "img": "https://img.komehyo.jp/contents/images/goods/c3b/2300011103515_1_b.jpg"},
+  {"id": "230-001-107-2736", "s": "K", "ko": "모노그램 카누", "ja": "モノグラム カノエ", "code": "M83480", "kind": "숄더", "shape": "flap", "jpy": 420000, "st": "A급", "img": "https://img.komehyo.jp/contents/images/goods/c2f/2300011072736_1_b.jpg"},
+  {"id": "230-001-105-1526", "s": "K", "ko": "에피 댄디 브리프케이스 MM", "ja": "エピ ダンディ ブリーフケース MM", "code": "M54404", "kind": "", "shape": "brief", "jpy": 200000, "st": "A급", "img": "https://img.komehyo.jp/contents/images/goods/d5a/2300011051526_1_b.jpg"},
+  {"id": "230-001-108-4401", "s": "K", "ko": "트위드 모노그램 멀티컬러 나노 노에", "ja": "ツイード モノグラム マルチカラー ナノ ノエ", "code": "M83453", "kind": "숄더", "shape": "flap", "jpy": 280000, "st": "A급", "img": "https://img.komehyo.jp/contents/images/goods/457/2300011084401_1_b.jpg"},
+  {"id": "230-001-101-7676", "s": "K", "ko": "LV 바이커 PM", "ja": "LV バイカー PM", "code": "M26640", "kind": "", "shape": "dome", "jpy": 600000, "st": "A급", "img": "https://img.komehyo.jp/contents/images/goods/7b1/2300011017676_1_b.jpg"},
+  {"id": "230-001-050-4986", "s": "K", "ko": "모노그램 볼링 배니티", "ja": "モノグラム ボーリング ヴァニティ", "code": "M47270", "kind": "", "shape": "dome", "jpy": 130000, "st": "A급", "img": "https://img.komehyo.jp/contents/images/goods/4e7/2300010504986_1_b.jpg"},
+  {"id": "230-001-010-4001", "s": "K", "ko": "카퓌신 MM", "ja": "カプシーヌ MM", "code": "M42237", "kind": "", "shape": "dome", "jpy": 450000, "st": "A급", "img": "https://img.komehyo.jp/contents/images/goods/948/2300010104001_1_b.jpg"},
+  {"id": "230-001-002-2947", "s": "K", "ko": "다미에 아주르 네오노에", "ja": "ダミエ アズール ネオ ノエ", "code": "N40344", "kind": "숄더", "shape": "flap", "jpy": 330000, "st": "A급", "img": "https://img.komehyo.jp/contents/images/goods/ba0/2300010022947_1_b.jpg"},
+  {"id": "230-001-040-6051", "s": "K", "ko": "다미에 브레라", "ja": "ダミエ ブレラ", "code": "N51150", "kind": "", "shape": "dome", "jpy": 120000, "st": "A급", "img": "https://img.komehyo.jp/contents/images/goods/12e/2300010406051_1_b.jpg"},
+  {"id": "230-001-037-0512", "s": "K", "ko": "모노그램 엑스퀴르시옹", "ja": "モノグラム エクスカーション", "code": "M41450", "kind": "", "shape": "duffel", "jpy": 85000, "st": "A급", "img": "https://img.komehyo.jp/contents/images/goods/1e4/2300010370512_1_b.jpg"},
+  {"id": "230-001-008-8974", "s": "K", "ko": "모노그램 이클립스 소뮈르 백팩", "ja": "モノグラム エクリプス ソミュール", "code": "M45913", "kind": "백팩", "shape": "backpack", "jpy": 350000, "st": "A급", "img": "https://img.komehyo.jp/contents/images/goods/5cb/2300010088974_1_b.jpg"},
+  {"id": "260-008-400-8916", "s": "K", "ko": "모노그램 섀도 펄스 메신저", "ja": "モノグラム シャドウ パルス メッセンジャー", "code": "M14874", "kind": "숄더", "shape": "flap", "jpy": 400000, "st": "A급", "img": "https://img.komehyo.jp/contents/images/goods/599/2600084008916_1_b.jpg"},
+  {"id": "230-001-008-3337", "s": "K", "ko": "모노그램 네버풀 BB", "ja": "モノグラム ネヴァーフルBB", "code": "M46786", "kind": "", "shape": "tote", "jpy": 330000, "st": "A급", "img": "https://img.komehyo.jp/contents/images/goods/7f7/2300010083337_1_b.jpg"},
+  {"id": "230-001-008-3764", "s": "K", "ko": "모노그램 바티뇰", "ja": "モノグラム バティニョール", "code": "M51156", "kind": "", "shape": "dome", "jpy": 130000, "st": "A급", "img": "https://img.komehyo.jp/contents/images/goods/92c/2300010083764_1_b.jpg"},
+  {"id": "260-008-400-8947", "s": "K", "ko": "모노그램 비벌리 GM", "ja": "モノグラム ビバリー GM", "code": "M40120", "kind": "숄더", "shape": "flap", "jpy": 200000, "st": "A급", "img": "https://img.komehyo.jp/contents/images/goods/48f/2600084008947_1_b.jpg"},
+  {"id": "230-001-010-3967", "s": "K", "ko": "모노그램 리버스 아틀란티스 BB", "ja": "モノグラム リバース アトランティスBB", "code": "M46816", "kind": "숄더", "shape": "flap", "jpy": 380000, "st": "A급", "img": "https://img.komehyo.jp/contents/images/goods/235/2300010103967_1_b.jpg"},
+  {"id": "230-000-997-1263", "s": "K", "ko": "모노그램 리버스 팜스프링스 백팩 PM", "ja": "モノグラム リバース パームスプリングス PM", "code": "M44870", "kind": "백팩", "shape": "backpack", "jpy": 220000, "st": "A급", "img": "https://img.komehyo.jp/contents/images/goods/36c/2300009971263_1_b.jpg"},
+  {"id": "230-001-040-7010", "s": "K", "ko": "락미 백팩", "ja": "ロックミー", "code": "M41815", "kind": "백팩", "shape": "backpack", "jpy": 270000, "st": "A급", "img": "https://img.komehyo.jp/contents/images/goods/ccb/2300010407010_1_b.jpg"},
+  {"id": "230-001-034-1802", "s": "K", "ko": "타이가라마 알파 웨어러블 월렛", "ja": "タイガ ラマ アルファ ウエアラブル ウォレット", "code": "M30997", "kind": "숄더", "shape": "flap", "jpy": 240000, "st": "A급", "img": "https://img.komehyo.jp/contents/images/goods/6ff/2300010341802_1_b.jpg"},
+  {"id": "230-001-035-9203", "s": "K", "ko": "다미에 브루클린 MM", "ja": "ダミエ ブルックリン MM", "code": "N51211", "kind": "숄더", "shape": "flap", "jpy": 130000, "st": "A급", "img": "https://img.komehyo.jp/contents/images/goods/d20/2300010359203_1_b.jpg"},
+  {"id": "230-001-014-3741", "s": "K", "ko": "모노그램 페르포 뮤제트", "ja": "モノグラム ペルフォ ミュゼット", "code": "M95173", "kind": "숄더", "shape": "flap", "jpy": 200000, "st": "A급", "img": "https://img.komehyo.jp/contents/images/goods/1f2/2300010143741_1_b.jpg"},
+  {"id": "230-001-004-3171", "s": "K", "ko": "베르니 윌셔 PM", "ja": "ヴェルニ ウィルシャー PM", "code": "M93641", "kind": "", "shape": "dome", "jpy": 110000, "st": "A급", "img": "https://img.komehyo.jp/contents/images/goods/206/2300010043171_1_b.jpg"},
+  {"id": "230-000-959-7678", "s": "K", "ko": "다미에 아주르 시라쿠사 MM", "ja": "ダミエ アズール シラクーサ MM", "code": "N41112", "kind": "숄더", "shape": "flap", "jpy": 150000, "st": "A급", "img": "https://img.komehyo.jp/contents/images/goods/23e/2300009597678_1_b.jpg"},
+  {"id": "246-000-467-0049", "s": "K", "ko": "다미에 자이언트 (LV 스퀘어드) 미니 소프트 트렁크", "ja": "ダミエ ジャイアント(LVスクエアード) ミニ ソフトトランク", "code": "N60394", "kind": "숄더", "shape": "flap", "jpy": 350000, "st": "A급", "img": "https://img.komehyo.jp/contents/images/goods/1d6/2460004670049_1_b.jpg"},
+  {"id": "230-000-959-7340", "s": "K", "ko": "다미에 나빌리오", "ja": "ダミエ ナヴィグリオ", "code": "N45255", "kind": "숄더", "shape": "flap", "jpy": 120000, "st": "A급", "img": "https://img.komehyo.jp/contents/images/goods/a6f/2300009597340_1_b.jpg"},
+  {"id": "230-000-944-3883", "s": "K", "ko": "다미에 브루클린 GM", "ja": "ダミエ ブルックリン GM", "code": "N51212", "kind": "숄더", "shape": "flap", "jpy": 130000, "st": "A급", "img": "https://img.komehyo.jp/contents/images/goods/e1e/2300009443883_1_b.jpg"},
+  {"id": "230-000-957-3757", "s": "K", "ko": "토리옹 모노그램 키폴 반둘리에 35", "ja": "トリヨン モノグラム キーポル バンドリエール 35cm", "code": "M22765", "kind": "보스턴", "shape": "boston", "jpy": 420000, "st": "A급", "img": "https://img.komehyo.jp/contents/images/goods/7f9/2300009573757_1_b.jpg"},
+  {"id": "230-000-946-7155", "s": "K", "ko": "모노그램 이클립스 키폴 반둘리에 35", "ja": "モノグラム エクリプス キーポル バンドリエール 35cm", "code": "M46655", "kind": "보스턴", "shape": "boston", "jpy": 320000, "st": "B급", "img": "https://img.komehyo.jp/contents/images/goods/681/2300009467155_1_b.jpg"},
+  {"id": "230-000-960-8725", "s": "K", "ko": "모노그램 쁘띠 삭 플라", "ja": "モノグラム プティット サック プラ", "code": "M69442", "kind": "", "shape": "tote", "jpy": 210000, "st": "A급", "img": "https://img.komehyo.jp/contents/images/goods/726/2300009608725_1_b.jpg"},
+  {"id": "230-000-949-2362", "s": "K", "ko": "모노그램 포쉐트 플로랑틴 M", "ja": "モノグラム ポシェット フロランティーヌ M", "code": "M51855", "kind": "숄더", "shape": "flap", "jpy": 80000, "st": "A급", "img": "https://img.komehyo.jp/contents/images/goods/fe8/2300009492362_1_b.jpg"},
+  {"id": "230-000-959-7319", "s": "K", "ko": "모노그램 비바 시테 GM", "ja": "モノグラム ヴィバ シテ GM", "code": "M51163", "kind": "숄더", "shape": "flap", "jpy": 160000, "st": "A급", "img": "https://img.komehyo.jp/contents/images/goods/34b/2300009597319_1_b.jpg"},
+  {"id": "230-000-914-9044", "s": "K", "ko": "모노그램 터프티지 소프트 트렁크 클러치", "ja": "モノグラム タフタージュ ソフトトランク クラッチ", "code": "M45061", "kind": "", "shape": "trunk", "jpy": 150000, "st": "A급", "img": "https://img.komehyo.jp/contents/images/goods/e72/2300009149044_1_b.jpg"},
+  {"id": "230-000-967-0678", "s": "K", "ko": "다미에 햄스테드 PM", "ja": "ダミエ ハムステッド PM", "code": "N51205", "kind": "", "shape": "dome", "jpy": 180000, "st": "A급", "img": "https://img.komehyo.jp/contents/images/goods/fec/2300009670678_1_b.jpg"},
+  {"id": "270-004-360-8727", "s": "K", "ko": "모노그램 몽수리 MM", "ja": "モノグラム モンスリ MM", "code": "M51136", "kind": "백팩", "shape": "backpack", "jpy": 150000, "st": "B급", "img": "https://img.komehyo.jp/contents/images/goods/22b/2700043608727_1_b.jpg"},
+  {"id": "230-000-910-8942", "s": "K", "ko": "모노그램 티볼리 PM", "ja": "モノグラム ティヴォリ PM", "code": "M40143", "kind": "", "shape": "dome", "jpy": 160000, "st": "A급", "img": "https://img.komehyo.jp/contents/images/goods/85f/2300009108942_1_b.jpg"},
+  {"id": "230-000-910-9741", "s": "K", "ko": "LV 에어로그램 알파 웨어러블 월렛", "ja": "LVアエログラム アルファ ウエアラブル ウォレット", "code": "M59161", "kind": "숄더", "shape": "flap", "jpy": 260000, "st": "A급", "img": "https://img.komehyo.jp/contents/images/goods/fcf/2300009109741_1_b.jpg"},
+  {"id": "230-000-916-9028", "s": "K", "ko": "에피 재스민", "ja": "エピ ジャスミン", "code": "M52082", "kind": "", "shape": "dome", "jpy": 130000, "st": "A급", "img": "https://img.komehyo.jp/contents/images/goods/85a/2300009169028_1_b.jpg"},
+  {"id": "230-000-932-7060", "s": "K", "ko": "에피 스피디 25", "ja": "エピ スピーディ 25cm", "code": "M43019", "kind": "보스턴", "shape": "boston", "jpy": 130000, "st": "A급", "img": "https://img.komehyo.jp/contents/images/goods/b0e/2300009327060_1_b.jpg"},
+  {"id": "270-004-339-9465", "s": "K", "ko": "쇼퍼 토트 MM", "ja": "ショッパー トート MM", "code": "M28308", "kind": "토트", "shape": "tote", "jpy": 600000, "st": "A급", "img": "https://img.komehyo.jp/contents/images/goods/d7a/2700043399465_1_b.jpg"},
+  {"id": "230-000-918-7145", "s": "K", "ko": "다미에 시스티나 MM", "ja": "ダミエ システィナ MM", "code": "N41541", "kind": "숄더", "shape": "flap", "jpy": 160000, "st": "A급", "img": "https://img.komehyo.jp/contents/images/goods/129/2300009187145_1_b.jpg"},
+  {"id": "230-000-904-5179", "s": "K", "ko": "다미에 파피용 30", "ja": "ダミエ パピヨン 30cm", "code": "N51303", "kind": "", "shape": "dome", "jpy": 140000, "st": "A급", "img": "https://img.komehyo.jp/contents/images/goods/515/2300009045179_1_b.jpg"},
+  {"id": "230-000-915-5724", "s": "K", "ko": "다미에 뮤제트 살사", "ja": "ダミエ ミュゼット サルサ", "code": "N51300", "kind": "숄더", "shape": "flap", "jpy": 120000, "st": "A급", "img": "https://img.komehyo.jp/contents/images/goods/ced/2300009155724_1_b.jpg"},
+  {"id": "246-000-465-5527", "s": "K", "ko": "모노그램 크래기 러시 범백", "ja": "モノグラム クラギー ラッシュ バム", "code": "M24858", "kind": "", "shape": "dome", "jpy": 400000, "st": "A급", "img": "https://img.komehyo.jp/contents/images/goods/127/2460004655527_1_b.jpg"},
+  {"id": "230-000-921-7712", "s": "K", "ko": "모노그램 튀랑 GM", "ja": "モノグラム トゥラム GM", "code": "M40075", "kind": "숄더", "shape": "flap", "jpy": 200000, "st": "A급", "img": "https://img.komehyo.jp/contents/images/goods/cef/2300009217712_1_b.jpg"},
+  {"id": "230-000-919-9834", "s": "K", "ko": "모노그램 리버스 칸", "ja": "モノグラム リバース カンヌ", "code": "M43986", "kind": "", "shape": "dome", "jpy": 320000, "st": "A급", "img": "https://img.komehyo.jp/contents/images/goods/a3e/2300009199834_1_b.jpg"},
+  {"id": "230-000-899-9176", "s": "K", "ko": "모노그램 마카사르 핸들 소프트 트렁크", "ja": "モノグラム マカサー ハンドル ソフトトランク", "code": "M45935", "kind": "숄더", "shape": "flap", "jpy": 260000, "st": "A급", "img": "https://img.komehyo.jp/contents/images/goods/d14/2300008999176_1_b.jpg"},
+  {"id": "270-004-410-6598", "s": "K", "ko": "모노그램 카바 피아노", "ja": "モノグラム カバ ピアノ", "code": "M51148", "kind": "", "shape": "tote", "jpy": 130000, "st": "A급", "img": "https://img.komehyo.jp/contents/images/goods/de2/2700044106598_1_b.jpg"},
+  {"id": "230-000-881-2369", "s": "K", "ko": "LV 크래프티 부아트 샤포 수플", "ja": "LVクラフティ ボワット シャポー スープル", "code": "M45364", "kind": "숄더", "shape": "flap", "jpy": 190000, "st": "A급", "img": "https://img.komehyo.jp/contents/images/goods/e27/2300008812369_1_b.jpg"},
+  {"id": "230-000-909-8977", "s": "K", "ko": "다미에 소바주 임팔라", "ja": "ダミエ ソバージュ インパラ", "code": "M92133", "kind": "", "shape": "dome", "jpy": 120000, "st": "A급", "img": "https://img.komehyo.jp/contents/images/goods/034/2300009098977_1_b.jpg"},
+  {"id": "230-000-911-8675", "s": "K", "ko": "모노그램 삭 플라", "ja": "モノグラム サック プラ", "code": "M51140", "kind": "", "shape": "tote", "jpy": 130000, "st": "A급", "img": "https://img.komehyo.jp/contents/images/goods/886/2300009118675_1_b.jpg"},
+  {"id": "230-000-877-8627", "s": "K", "ko": "모노그램 루핑 GM", "ja": "モノグラム ルーピング GM", "code": "M51145", "kind": "숄더", "shape": "flap", "jpy": 130000, "st": "A급", "img": "https://img.komehyo.jp/contents/images/goods/948/2300008778627_1_b.jpg"},
+  {"id": "230-000-894-0567", "s": "K", "ko": "에피 알마 BB", "ja": "エピ アルマBB", "code": "M59217", "kind": "", "shape": "dome", "jpy": 310000, "st": "A급", "img": "https://img.komehyo.jp/contents/images/goods/a99/2300008940567_1_b.jpg"},
+  {"id": "260-008-352-7760", "s": "K", "ko": "다미에 그라피트 디스트릭트 PM", "ja": "ダミエ グラフィット ディストリクト PM", "code": "N41028", "kind": "숄더", "shape": "flap", "jpy": 190000, "st": "A급", "img": "https://img.komehyo.jp/contents/images/goods/d33/2600083527760_1_b.jpg"},
+  {"id": "230-000-881-5575", "s": "K", "ko": "모노그램 바빌론", "ja": "モノグラム バビロン", "code": "M51102", "kind": "", "shape": "dome", "jpy": 150000, "st": "A급", "img": "https://img.komehyo.jp/contents/images/goods/2ea/2300008815575_1_b.jpg"},
+  {"id": "230-000-898-0884", "s": "K", "ko": "모노그램 팩올 백팩", "ja": "モノグラム パックオール サック アド", "code": "M51132", "kind": "숄더", "shape": "flap", "jpy": 170000, "st": "A급", "img": "https://img.komehyo.jp/contents/images/goods/0b4/2300008980884_1_b.jpg"},
+  {"id": "230-000-892-9432", "s": "K", "ko": "시티 스티머 MM", "ja": "シティ スティーマー MM", "code": "M42495", "kind": "", "shape": "dome", "jpy": 180000, "st": "A급", "img": "https://img.komehyo.jp/contents/images/goods/f65/2300008929432_1_b.jpg"},
+  {"id": "230-000-897-0250", "s": "K", "ko": "다미에 파피용", "ja": "ダミエ パピヨン", "code": "N41210", "kind": "숄더", "shape": "flap", "jpy": 180000, "st": "A급", "img": "https://img.komehyo.jp/contents/images/goods/1e6/2300008970250_1_b.jpg"},
+  {"id": "230-000-861-3218", "s": "K", "ko": "LV 에어로그램 패스트라인 웨어러블 월렛", "ja": "LVアエログラム ファストライン ウェアラブル ウォレット", "code": "M82085", "kind": "숄더", "shape": "flap", "jpy": 260000, "st": "A급", "img": "https://img.komehyo.jp/contents/images/goods/aa0/2300008613218_1_b.jpg"},
+  {"id": "230-000-861-3171", "s": "K", "ko": "LV 크래프티 네버풀 MM", "ja": "LVクラフティ ネヴァーフル MM", "code": "M56584", "kind": "", "shape": "tote", "jpy": 310000, "st": "A급", "img": "https://img.komehyo.jp/contents/images/goods/a7b/2300008613171_1_b.jpg"},
+  {"id": "230-000-844-4508", "s": "K", "ko": "모노그램 앙프렝트 온더고 MM", "ja": "モノグラム アンプラント オンザゴー MM", "code": "M45607", "kind": "", "shape": "tote", "jpy": 450000, "st": "A급", "img": "https://img.komehyo.jp/contents/images/goods/013/2300008444508_1_b.jpg"},
+  {"id": "230-000-858-6888", "s": "K", "ko": "모노그램 이클립스 포쉐트 보야주 MM", "ja": "モノグラム エクリプス ポシェット ヴォワヤージュ MM", "code": "M61692", "kind": "", "shape": "pouch", "jpy": 130000, "st": "A급", "img": "https://img.komehyo.jp/contents/images/goods/3df/2300008586888_1_b.jpg"},
+  {"id": "230-000-857-6551", "s": "K", "ko": "모노그램 네버풀 인사이드아웃 MM", "ja": "モノグラム ネヴァーフル インサイドアウト MM", "code": "M28375", "kind": "", "shape": "tote", "jpy": 400000, "st": "A급", "img": "https://img.komehyo.jp/contents/images/goods/58f/2300008576551_1_b.jpg"},
+  {"id": "270-004-390-8964", "s": "K", "ko": "모노그램 리포터 37", "ja": "モノグラム リポーター 37cm", "code": "M45252", "kind": "숄더", "shape": "flap", "jpy": 105000, "st": "A급", "img": "https://img.komehyo.jp/contents/images/goods/643/2700043908964_1_b.jpg"},
+  {"id": "260-008-384-6878", "s": "K", "ko": "베르니 베드퍼드", "ja": "ヴェルニ ベッドフォード", "code": "M91996", "kind": "", "shape": "dome", "jpy": 150000, "st": "A급", "img": "https://img.komehyo.jp/contents/images/goods/4e5/2600083846878_1_b.jpg"},
+  {"id": "230-000-748-0095", "s": "K", "ko": "다미에 생루이 클러치", "ja": "ダミエ サン ルイ セカンド", "code": "N51993", "kind": "", "shape": "pouch", "jpy": 95000, "st": "A급", "img": "https://img.komehyo.jp/contents/images/goods/d28/2300007480095_1_b.jpg"},
+  {"id": "230-000-756-6140", "s": "K", "ko": "모노그램 범백 보스포르", "ja": "モノグラム バム ボスフォール", "code": "M40108", "kind": "숄더", "shape": "flap", "jpy": 160000, "st": "A급", "img": "https://img.komehyo.jp/contents/images/goods/05a/2300007566140_1_b.jpg"},
+  {"id": "270-004-378-3721", "s": "K", "ko": "모노그램 바뱅 GM", "ja": "モノグラム ヴァヴァン GM", "code": "M51170", "kind": "", "shape": "tote", "jpy": 150000, "st": "A급", "img": "https://img.komehyo.jp/contents/images/goods/d25/2700043783721_1_b.jpg"},
+  {"id": "230-000-754-6128", "s": "K", "ko": "모노그램 리버스 팜스프링스 백팩 MINI", "ja": "モノグラム リバース パームスプリングス MINI", "code": "M44872", "kind": "백팩", "shape": "backpack", "jpy": 270000, "st": "A급", "img": "https://img.komehyo.jp/contents/images/goods/6ef/2300007546128_1_b.jpg"},
+  {"id": "230-000-731-3034", "s": "K", "ko": "모노그램 (로프) 아마존", "ja": "モノグラム(ロープ) アマゾン", "code": "M45235", "kind": "숄더", "shape": "flap", "jpy": 350000, "st": "A급", "img": "https://img.komehyo.jp/contents/images/goods/7f7/2300007313034_1_b.jpg"},
+  {"id": "260-008-381-1500", "s": "K", "ko": "다미에 키폴 반둘리에 45", "ja": "ダミエ キーポル バンドリエール 45cm", "code": "N41428", "kind": "보스턴", "shape": "boston", "jpy": 310000, "st": "A급", "img": "https://img.komehyo.jp/contents/images/goods/e10/2600083811500_1_b.jpg"},
+  {"id": "230-000-743-1080", "s": "K", "ko": "다미에 삭 플라", "ja": "ダミエ サックプラ", "code": "N51140", "kind": "", "shape": "tote", "jpy": 160000, "st": "A급", "img": "https://img.komehyo.jp/contents/images/goods/a35/2300007431080_1_b.jpg"},
+  {"id": "270-004-310-3673", "s": "K", "ko": "LV 에어로그램 패스트라인 토트", "ja": "LVアエログラム ファストライン トート", "code": "M22481", "kind": "토트", "shape": "tote", "jpy": 370000, "st": "A급", "img": "https://img.komehyo.jp/contents/images/goods/a70/2700043103673_1_b.jpg"},
+  {"id": "230-000-688-6713", "s": "K", "ko": "에피 네버풀 MM", "ja": "エピ ネヴァーフル MM", "code": "M40954", "kind": "", "shape": "tote", "jpy": 180000, "st": "A급", "img": "https://img.komehyo.jp/contents/images/goods/c6f/2300006886713_1_b.jpg"},
+  {"id": "230-000-692-7782", "s": "K", "ko": "다미에 네버풀 PM", "ja": "ダミエ ネヴァーフル PM", "code": "N41359", "kind": "", "shape": "tote", "jpy": 220000, "st": "A급", "img": "https://img.komehyo.jp/contents/images/goods/55e/2300006927782_1_b.jpg"},
+  {"id": "230-000-689-7788", "s": "K", "ko": "모노그램 키폴 45", "ja": "モノグラム キーポル 45cm", "code": "M41428", "kind": "보스턴", "shape": "boston", "jpy": 150000, "st": "A급", "img": "https://img.komehyo.jp/contents/images/goods/8f2/2300006897788_1_b.jpg"},
+  {"id": "230-000-685-4064", "s": "K", "ko": "모노그램 시테 GM", "ja": "モノグラム シテ GM", "code": "M51181", "kind": "숄더", "shape": "flap", "jpy": 180000, "st": "A급", "img": "https://img.komehyo.jp/contents/images/goods/1dd/2300006854064_1_b.jpg"},
+  {"id": "230-000-661-1810", "s": "K", "ko": "SINCE 1854 스피디 반둘리에 25", "ja": "SINCE1854 スピーディ バンドリエール 25cm", "code": "M57231", "kind": "보스턴", "shape": "boston", "jpy": 310000, "st": "A급", "img": "https://img.komehyo.jp/contents/images/goods/815/2300006611810_1_b.jpg"},
+  {"id": "230-000-677-7295", "s": "K", "ko": "모노그램 자이언트 미니 포쉐트 악세수아 미니 파우치", "ja": "モノグラム ジャイアント ミニ ポシェット アクセソワール コイン＆キーケース", "code": "M67579", "kind": "", "shape": "pouch", "jpy": 75000, "st": "A급", "img": "https://img.komehyo.jp/contents/images/goods/4d7/2300006777295_1_b.jpg"},
+  {"id": "270-004-339-9717", "s": "K", "ko": "에피 칸", "ja": "エピ カンヌ", "code": "M52226", "kind": "", "shape": "dome", "jpy": 230000, "st": "A급", "img": "https://img.komehyo.jp/contents/images/goods/10a/2700043399717_1_b.jpg"},
+  {"id": "230-000-654-8215", "s": "K", "ko": "다미에 그라피트 조쉬", "ja": "ダミエ グラフィット ジョッシュ", "code": "N41473", "kind": "백팩", "shape": "backpack", "jpy": 310000, "st": "A급", "img": "https://img.komehyo.jp/contents/images/goods/236/2300006548215_1_b.jpg"},
+  {"id": "260-008-368-7730", "s": "K", "ko": "모노그램 키폴 50", "ja": "モノグラム キーポル 50cm", "code": "M41426", "kind": "보스턴", "shape": "boston", "jpy": 160000, "st": "A급", "img": "https://img.komehyo.jp/contents/images/goods/76f/2600083687730_1_b.jpg"},
+  {"id": "270-004-331-1252", "s": "K", "ko": "에피 생자크", "ja": "エピ サンジャック", "code": "M52272", "kind": "", "shape": "dome", "jpy": 95000, "st": "A급", "img": "https://img.komehyo.jp/contents/images/goods/72f/2700043311252_1_b.jpg"},
+  {"id": "230-000-596-9455", "s": "K", "ko": "에피 네오노에 BB", "ja": "エピ ネオ ノエBB", "code": "M52853", "kind": "숄더", "shape": "flap", "jpy": 290000, "st": "A급", "img": "https://img.komehyo.jp/contents/images/goods/c65/2300005969455_1_b.jpg"},
+  {"id": "270-004-314-3105", "s": "K", "ko": "모노그램 맨해튼 PM", "ja": "モノグラム マンハッタン PM", "code": "M40026", "kind": "", "shape": "dome", "jpy": 210000, "st": "A급", "img": "https://img.komehyo.jp/contents/images/goods/75a/2700043143105_1_b.jpg"},
+  {"id": "270-004-321-3587", "s": "K", "ko": "모노그램 오데옹 MM", "ja": "モノグラム オデオン MM", "code": "M56389", "kind": "숄더", "shape": "flap", "jpy": 190000, "st": "A급", "img": "https://img.komehyo.jp/contents/images/goods/b11/2700043213587_1_b.jpg"},
+  {"id": "270-004-317-2174", "s": "K", "ko": "모노그램 (N°7) 버티컬 박스 트렁크", "ja": "モノグラム(N°7) ヴェルティカル ボックス トランク", "code": "M59664", "kind": "", "shape": "trunk", "jpy": 260000, "st": "B급", "img": "https://img.komehyo.jp/contents/images/goods/d32/2700043172174_1_b.jpg"},
+  {"id": "270-004-317-2945", "s": "K", "ko": "모노그램 (N°7) 버티컬 박스 트렁크", "ja": "モノグラム(N°7) ヴェルティカル ボックス トランク", "code": "M59664", "kind": "", "shape": "trunk", "jpy": 260000, "st": "A급", "img": "https://img.komehyo.jp/contents/images/goods/a91/2700043172945_1_b.jpg"},
+  {"id": "270-004-329-5293", "s": "K", "ko": "다미에 하이버리", "ja": "ダミエ ハイバリー", "code": "N51200", "kind": "숄더", "shape": "flap", "jpy": 160000, "st": "A급", "img": "https://img.komehyo.jp/contents/images/goods/6a6/2700043295293_1_b.jpg"},
+  {"id": "270-004-319-7559", "s": "K", "ko": "바이컬러 모노그램 앙프렝트 네오노에 MM", "ja": "バイカラー モノグラム アンプラント ネオ ノエ MM", "code": "M45555", "kind": "숄더", "shape": "flap", "jpy": 400000, "st": "A급", "img": "https://img.komehyo.jp/contents/images/goods/5ec/2700043197559_1_b.jpg"},
+  {"id": "270-004-290-1768", "s": "K", "ko": "모노그램 서머 정글 도트 팜스프링스 백팩 PM", "ja": "モノグラム サマージャングルドット パームスプリングス PM", "code": "M41981", "kind": "백팩", "shape": "backpack", "jpy": 260000, "st": "A급", "img": "https://img.komehyo.jp/contents/images/goods/d65/2700042901768_1_b.jpg"},
+  {"id": "270-004-317-3096", "s": "K", "ko": "모노그램 가죽 쇼퍼 토트 MM", "ja": "モノグラム レザー ショッパー トート MM", "code": "M13928", "kind": "토트", "shape": "tote", "jpy": 600000, "st": "A급", "img": "https://img.komehyo.jp/contents/images/goods/b3c/2700043173096_1_b.jpg"},
+  {"id": "230-000-558-1916", "s": "K", "ko": "에피 알마 BB", "ja": "エピ アルマBB", "code": "M11382", "kind": "", "shape": "dome", "jpy": 280000, "st": "A급", "img": "https://img.komehyo.jp/contents/images/goods/2e0/2300005581916_1_b.jpg"},
+  {"id": "270-004-289-7962", "s": "K", "ko": "모노그램 오데옹 MM", "ja": "モノグラム オデオン MM", "code": "M45355", "kind": "숄더", "shape": "flap", "jpy": 300000, "st": "A급", "img": "https://img.komehyo.jp/contents/images/goods/b17/2700042897962_1_b.jpg"},
+  {"id": "270-004-246-8728", "s": "K", "ko": "다미에 포토벨로 PM", "ja": "ダミエ ポートベロー PM", "code": "N41184", "kind": "숄더", "shape": "flap", "jpy": 190000, "st": "A급", "img": "https://img.komehyo.jp/contents/images/goods/ee7/2700042468728_1_b.jpg"},
+  {"id": "230-000-284-0825", "s": "K", "ko": "모노그램 포쉐트 플로랑틴 S", "ja": "モノグラム ポシェット フロランティーヌ S", "code": "M51855", "kind": "범백", "shape": "bum", "jpy": 70000, "st": "A급", "img": "https://img.komehyo.jp/contents/images/goods/b66/2300002840825_1_b.jpg"},
+  {"id": "230-000-299-9806", "s": "K", "ko": "모노그램 노에 퍼스", "ja": "モノグラム ノエ パース", "code": "M57099", "kind": "숄더", "shape": "flap", "jpy": 200000, "st": "A급", "img": "https://img.komehyo.jp/contents/images/goods/45a/2300002999806_1_b.jpg"},
+  {"id": "270-004-222-9022", "s": "K", "ko": "모노그램 (N°7) 버티컬 박스 트렁크", "ja": "モノグラム(N°7) ヴェルティカル ボックス トランク", "code": "M59664", "kind": "", "shape": "trunk", "jpy": 280000, "st": "A급", "img": "https://img.komehyo.jp/contents/images/goods/207/2700042229022_1_b.jpg"},
+  {"id": "270-004-222-8933", "s": "K", "ko": "다미에 포쉐트 간지", "ja": "ダミエ ポシェット ガンジュ", "code": "N48048", "kind": "숄더", "shape": "flap", "jpy": 150000, "st": "A급", "img": "https://img.komehyo.jp/contents/images/goods/592/2700042228933_1_b.jpg"},
+  {"id": "2101220307660", "s": "B", "ko": "트리오 메신저 모노그램 섀도", "ja": "トリオ メッセンジャー モノグラムシャドウ", "code": "M46602", "kind": "숄더", "shape": "flap", "jpy": 290000, "st": "양호", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2101220307660_LL.jpg"},
+  {"id": "2101220307738", "s": "B", "ko": "노에 슬링 모노그램 섀도", "ja": "ノエ スリング モノグラムシャドウ", "code": "M82248", "kind": "숄더", "shape": "flap", "jpy": 200000, "st": "양호", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2101220307738_LL.jpg"},
+  {"id": "2101220308117", "s": "B", "ko": "포쉐트 악세수아 XL 모노그램 이클립스", "ja": "ポシェット アクセソワール XL モノグラム エクリプス", "code": "M11741", "kind": "숄더", "shape": "flap", "jpy": 240000, "st": "양호", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2101220308117_LL.jpg"},
+  {"id": "2101220298173", "s": "B", "ko": "네버풀 PM 모노그램", "ja": "ネヴァーフルPM モノグラム", "code": "M40155", "kind": "토트", "shape": "tote", "jpy": 180000, "st": "양호", "img": ""},
+  {"id": "2118800170798", "s": "B", "ko": "바티뇰 모노그램", "ja": "バティニョール モノグラム", "code": "M51156", "kind": "핸드", "shape": "dome", "jpy": 170000, "st": "양호", "img": ""},
+  {"id": "2200000660015", "s": "B", "ko": "뮤제트 탱고 숏 스트랩", "ja": "ミュゼットタンゴ ショートストラップ", "code": "M51257", "kind": "숄더", "shape": "flap", "jpy": 90000, "st": "사용감 있음", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2200000660015_LL.jpg"},
+  {"id": "2200000599568", "s": "B", "ko": "카퓌신 PM 파르나세아 누아르", "ja": "カプシーヌPM パルナセアライン ノワール", "code": "M54663", "kind": "2way", "shape": "dome", "jpy": 480000, "st": "사용감 있음", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2200000599568_LL.jpg"},
+  {"id": "2200000659927", "s": "B", "ko": "네오노에 모노그램 코클리코", "ja": "ネオノエ モノグラム コクリコ", "code": "M44021", "kind": "숄더", "shape": "flap", "jpy": 270000, "st": "양호", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2200000659927_LL.jpg"},
+  {"id": "2200000604125", "s": "B", "ko": "카퓌신 MM 갈레", "ja": "カプシーヌMM ガレ", "code": "M24745", "kind": "2way", "shape": "dome", "jpy": 510000, "st": "양호", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2200000604125_LL.jpg"},
+  {"id": "2200000612229", "s": "B", "ko": "애비뉴 슬링백 모노그램 마카사르", "ja": "アヴェニュー スリング モノグラムマカサー", "code": "M46327", "kind": "범백", "shape": "bum", "jpy": 170000, "st": "사용감 있음", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2200000612229_LL.jpg"},
+  {"id": "2101220322601", "s": "B", "ko": "뷔시 에피 타실리 옐로", "ja": "ビュシ エピ タッシリイエロー", "code": "M52209", "kind": "숄더", "shape": "flap", "jpy": 100000, "st": "양호", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2101220322601_LL.jpg"},
+  {"id": "2101220323882", "s": "B", "ko": "노에 퍼스 모노그램", "ja": "ノエ パース モノグラム", "code": "M57099", "kind": "숄더", "shape": "flap", "jpy": 200000, "st": "양호", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2101220323882_LL.jpg"},
+  {"id": "2118800171399", "s": "B", "ko": "쁘띠 삭 플라 모노그램", "ja": "プティット サックプラ モノグラム", "code": "M69442", "kind": "2way", "shape": "dome", "jpy": 170000, "st": "양호", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2118800171399_LL.jpg"},
+  {"id": "2101220367220", "s": "B", "ko": "로즈모어 MM", "ja": "ロスモアMM", "code": "M91550", "kind": "숄더", "shape": "flap", "jpy": 100000, "st": "양호", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2101220367220_LL.jpg"},
+  {"id": "2121400026594", "s": "B", "ko": "스피디 40", "ja": "スピーディ40", "code": "M41522", "kind": "핸드", "shape": "dome", "jpy": 130000, "st": "사용감 있음", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2121400026594_LL.jpg"},
+  {"id": "2101220287580", "s": "B", "ko": "삭 마랭", "ja": "サック マラン", "code": "M57830", "kind": "숄더", "shape": "flap", "jpy": 110000, "st": "사용감 있음", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2101220287580_LL.jpg"},
+  {"id": "2101220400583", "s": "B", "ko": "포쉐트 메티스 MM 모노그램", "ja": "ポシェット メティス MM モノグラム", "code": "M44875", "kind": "2way", "shape": "dome", "jpy": 270000, "st": "양호", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2101220400583_LL.jpg"},
+  {"id": "2101220381035", "s": "B", "ko": "트리오 메신저", "ja": "トリオ メッセンジャー", "code": "M20665", "kind": "숄더", "shape": "flap", "jpy": 250000, "st": "사용감 있음", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2101220381035_LL.jpg"},
+  {"id": "2200000040336", "s": "B", "ko": "비벌리 MM 모노그램", "ja": "ビバリーMM モノグラム", "code": "M40121", "kind": "숄더", "shape": "flap", "jpy": 220000, "st": "양호", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2200000040336_LL.jpg"},
+  {"id": "2101220398811", "s": "B", "ko": "트로터 모노그램", "ja": "トロター モノグラム", "code": "M51240", "kind": "숄더", "shape": "flap", "jpy": 180000, "st": "양호", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2101220398811_LL.jpg"},
+  {"id": "2200000103109", "s": "B", "ko": "네버풀 GM 모노그램", "ja": "ネヴァーフルGM モノグラム", "code": "M40157", "kind": "토트", "shape": "tote", "jpy": 170000, "st": "사용감 있음", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2200000103109_LL.jpg"},
+  {"id": "2101220401405", "s": "B", "ko": "카바 피아노 모노그램", "ja": "カバピアノ モノグラム", "code": "M51148", "kind": "숄더", "shape": "flap", "jpy": 80000, "st": "사용감 있음", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2101220401405_LL.jpg"},
+  {"id": "2120800039746", "s": "B", "ko": "아마존 모노그램", "ja": "アマゾン モノグラム", "code": "M45236", "kind": "숄더", "shape": "flap", "jpy": 90000, "st": "사용감 있음", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2120800039746_LL.jpg"},
+  {"id": "2200000040053", "s": "B", "ko": "카르투시에르 GM 모노그램", "ja": "カルトシエールGM モノグラム", "code": "M51252", "kind": "숄더", "shape": "flap", "jpy": 75000, "st": "사용감 있음", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2200000040053_LL.jpg"},
+  {"id": "2120300066396", "s": "B", "ko": "알마 에피 누아르 별매 스트랩 포함", "ja": "アルマ エピ ノワール 別売りショルダーストラップ付き", "code": "M52142", "kind": "2way", "shape": "dome", "jpy": 120000, "st": "사용감 있음", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2120300066396_LL.jpg"},
+  {"id": "2101220322120", "s": "B", "ko": "드루오 모노그램", "ja": "ドルーオ モノグラム", "code": "M51290", "kind": "숄더", "shape": "flap", "jpy": 140000, "st": "사용감 있음", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2101220322120_LL.jpg"},
+  {"id": "2101220264901", "s": "B", "ko": "포쉐트 메티스 MM 모노그램", "ja": "ポシェット メティス MM モノグラム", "code": "M44875", "kind": "2way", "shape": "dome", "jpy": 300000, "st": "양호", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2101220264901_LL.jpg"},
+  {"id": "2101220322229", "s": "B", "ko": "엘립스 PM", "ja": "エリプスPM", "code": "M51127", "kind": "핸드", "shape": "dome", "jpy": 130000, "st": "양호", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2101220322229_LL.jpg"},
+  {"id": "2101220322267", "s": "B", "ko": "엘립스 백팩", "ja": "エリプス サックアド", "code": "M51125", "kind": "백팩", "shape": "backpack", "jpy": 150000, "st": "사용감 있음", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2101220322267_LL.jpg"},
+  {"id": "2101220050139", "s": "B", "ko": "아베스", "ja": "アベス", "code": "M45257", "kind": "숄더", "shape": "flap", "jpy": 120000, "st": "사용감 있음", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2101220050139_LL.jpg"},
+  {"id": "2101220237141", "s": "B", "ko": "포쉐트 메티스 MM 모노그램", "ja": "ポシェット メティス MM モノグラム", "code": "M44875", "kind": "2way", "shape": "dome", "jpy": 280000, "st": "양호", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2101220237141_LL.jpg"},
+  {"id": "2101220309244", "s": "B", "ko": "포쉐트 메티스 MM 모노그램", "ja": "ポシェット メティス MM モノグラム", "code": "M44875", "kind": "2way", "shape": "dome", "jpy": 320000, "st": "양호", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2101220309244_LL.jpg"},
+  {"id": "2101220288051", "s": "B", "ko": "셸턴 MM", "ja": "シェルトンMM", "code": "N41149", "kind": "숄더", "shape": "flap", "jpy": 100000, "st": "사용감 있음", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2101220288051_LL.jpg"},
+  {"id": "2101220269463", "s": "B", "ko": "네버풀 MM", "ja": "ネヴァーフルMM", "code": "M40156", "kind": "토트", "shape": "tote", "jpy": 220000, "st": "양호", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2101220269463_LL.jpg"},
+  {"id": "2101220286866", "s": "B", "ko": "디스트릭트 MM NM", "ja": "ディストリクト MM NM", "code": "N41029", "kind": "숄더", "shape": "flap", "jpy": 150000, "st": "양호", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2101220286866_LL.jpg"},
+  {"id": "2101220308278", "s": "B", "ko": "쁘띠 삭 플라", "ja": "プティット サックプラ", "code": "M69575", "kind": "2way", "shape": "dome", "jpy": 150000, "st": "양호", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2101220308278_LL.jpg"},
+  {"id": "2101220286804", "s": "B", "ko": "로킷 오리종탈", "ja": "ロックイットオリゾンタル", "code": "M40104", "kind": "토트", "shape": "tote", "jpy": 120000, "st": "양호", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2101220286804_LL.jpg"},
+  {"id": "2101220298241", "s": "B", "ko": "키폴 50", "ja": "キーポル50", "code": "M41426", "kind": "보스턴", "shape": "boston", "jpy": 140000, "st": "양호", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2101220298241_LL.jpg"},
+  {"id": "2101220298807", "s": "B", "ko": "네버풀 GM 모노그램", "ja": "ネヴァーフルGM モノグラム", "code": "M40157", "kind": "토트", "shape": "tote", "jpy": 230000, "st": "양호", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2101220298807_LL.jpg"},
+  {"id": "2101220298678", "s": "B", "ko": "호라이즌 55", "ja": "ホライゾン55", "code": "M23002", "kind": "캐리어", "shape": "trunk", "jpy": 440000, "st": "양호", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2101220298678_LL.jpg"},
+  {"id": "2101220305536", "s": "B", "ko": "스피디 25", "ja": "スピーディ25", "code": "N41532", "kind": "핸드", "shape": "dome", "jpy": 170000, "st": "양호", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2101220305536_LL.jpg"},
+  {"id": "2101220259174", "s": "B", "ko": "네오노에", "ja": "ネオノエ", "code": "M44021", "kind": "숄더", "shape": "flap", "jpy": 280000, "st": "양호", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2101220259174_LL.jpg"},
+  {"id": "2101220289249", "s": "B", "ko": "네버풀 MM", "ja": "ネヴァーフルMM", "code": "N41358", "kind": "토트", "shape": "tote", "jpy": 230000, "st": "양호", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2101220289249_LL.jpg"},
+  {"id": "2120300064149", "s": "B", "ko": "키폴 55", "ja": "キーポル55", "code": "M41424", "kind": "보스턴", "shape": "boston", "jpy": 180000, "st": "양호", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2120300064149_LL.jpg"},
+  {"id": "2107400260893", "s": "B", "ko": "마이크로 메티스 모노그램", "ja": "ミクロ メティス モノグラム", "code": "M81267", "kind": "2way", "shape": "dome", "jpy": 170000, "st": "양호", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2107400260893_LL.jpg"},
+  {"id": "2101220203818", "s": "B", "ko": "패드락 온 스트랩", "ja": "パドロック オンストラップ", "code": "M80559", "kind": "숄더", "shape": "flap", "jpy": 150000, "st": "양호", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2101220203818_LL.jpg"},
+  {"id": "2101220207083", "s": "B", "ko": "아마존 모노그램", "ja": "アマゾン モノグラム", "code": "M14014", "kind": "숄더", "shape": "flap", "jpy": 260000, "st": "양호", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2101220207083_LL.jpg"},
+  {"id": "2101219941653", "s": "B", "ko": "팜스프링스 백팩 MINI", "ja": "パームスプリングス MINI", "code": "M45043", "kind": "백팩", "shape": "backpack", "jpy": 220000, "st": "사용감 있음", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2101219941653_LL.jpg"},
+  {"id": "2101220228149", "s": "B", "ko": "핸들 소프트 트렁크", "ja": "ハンドル ソフトトランク", "code": "M46689", "kind": "숄더", "shape": "flap", "jpy": 330000, "st": "양호", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2101220228149_LL.jpg"},
+  {"id": "2120300061421", "s": "B", "ko": "포쉐트 메티스 MM 모노그램 리버스", "ja": "ポシェット メティス MM モノグラムリバース", "code": "M44876", "kind": "2way", "shape": "dome", "jpy": 340000, "st": "양호", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2120300061421_LL.jpg"},
+  {"id": "2101219948034", "s": "B", "ko": "카바 보부르", "ja": "カバ ボブール", "code": "N52006", "kind": "토트", "shape": "tote", "jpy": 90000, "st": "사용감 있음", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2101219948034_LL.jpg"},
+  {"id": "2101219914961", "s": "B", "ko": "살레야 PM 다미에 에벤", "ja": "サレヤPM ダミエエベヌ", "code": "N51183", "kind": "토트", "shape": "tote", "jpy": 150000, "st": "양호", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2101219914961_LL.jpg"},
+  {"id": "2101219955353", "s": "B", "ko": "미니 포쉐트 악세수아 일러스트레", "ja": "ミニポシェット アクセソワール イリュストレ", "code": "N41426", "kind": "핸드", "shape": "dome", "jpy": 130000, "st": "양호", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2101219955353_LL.jpg"},
+  {"id": "2101219954936", "s": "B", "ko": "칸 에피 누아르", "ja": "カンヌ エピ ノワール", "code": "M52226", "kind": "2way", "shape": "dome", "jpy": 200000, "st": "양호", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2101219954936_LL.jpg"},
+  {"id": "2101220206284", "s": "B", "ko": "포쉐트 플로랑틴", "ja": "ポシェットフロランティーヌ", "code": "M51855", "kind": "범백", "shape": "bum", "jpy": 75000, "st": "양호", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2101220206284_LL.jpg"},
+  {"id": "2101220206505", "s": "B", "ko": "카바 보부르", "ja": "カバ ボブール", "code": "M53013", "kind": "토트", "shape": "tote", "jpy": 130000, "st": "사용감 있음", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2101220206505_LL.jpg"},
+  {"id": "2101220188405", "s": "B", "ko": "네버풀 MM SINCE 1854", "ja": "ネヴァーフルMM SINCE1854", "code": "M57230", "kind": "토트", "shape": "tote", "jpy": 280000, "st": "양호", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2101220188405_LL.jpg"},
+  {"id": "2101220204600", "s": "B", "ko": "이에나 MM", "ja": "イエナMM", "code": "N41013", "kind": "토트", "shape": "tote", "jpy": 180000, "st": "양호", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2101220204600_LL.jpg"},
+  {"id": "2101220188207", "s": "B", "ko": "포쉐트 메티스 MM", "ja": "ポシェットメティスMM", "code": "M41465", "kind": "2way", "shape": "dome", "jpy": 310000, "st": "양호", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2101220188207_LL.jpg"},
+  {"id": "2101220141530", "s": "B", "ko": "갈리에라 PM", "ja": "ガリエラPM", "code": "M56382", "kind": "숄더", "shape": "flap", "jpy": 190000, "st": "사용감 있음", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2101220141530_LL.jpg"},
+  {"id": "2101220139179", "s": "B", "ko": "미라 PM", "ja": "ミラ PM", "code": "M55026", "kind": "핸드", "shape": "dome", "jpy": 240000, "st": "양호", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2101220139179_LL.jpg"},
+  {"id": "2101220157135", "s": "B", "ko": "미니 몽수리 모노그램", "ja": "ミニモンスリ モノグラム", "code": "M51137", "kind": "백팩", "shape": "backpack", "jpy": 140000, "st": "사용감 있음", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2101220157135_LL.jpg"},
+  {"id": "2101220136475", "s": "B", "ko": "스피디 40", "ja": "スピーディ40", "code": "M41522", "kind": "핸드", "shape": "dome", "jpy": 200000, "st": "양호", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2101220136475_LL.jpg"},
+  {"id": "2101220140564", "s": "B", "ko": "튀렌 MM", "ja": "テュレンMM", "code": "M48814", "kind": "2way", "shape": "dome", "jpy": 210000, "st": "양호", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2101220140564_LL.jpg"},
+  {"id": "2101220127466", "s": "B", "ko": "포팽쿠르 롱 모노그램", "ja": "ポパンクール ロン モノグラム", "code": "M40008", "kind": "숄더", "shape": "flap", "jpy": 150000, "st": "양호", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2101220127466_LL.jpg"},
+  {"id": "2101220130916", "s": "B", "ko": "플라워 토트", "ja": "フラワー トート", "code": "M43553", "kind": "토트", "shape": "tote", "jpy": 230000, "st": "양호", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2101220130916_LL.jpg"},
+  {"id": "2101219974941", "s": "B", "ko": "디스커버리 범백 PM 모노그램 섀도", "ja": "ディスカバリー バム PM モノグラムシャドウ", "code": "M45729", "kind": "범백", "shape": "bum", "jpy": 210000, "st": "사용감 있음", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2101219974941_LL.jpg"},
+  {"id": "2104102535106", "s": "B", "ko": "바티뇰 오리종탈", "ja": "バティニョール オリゾンタル", "code": "M51154", "kind": "숄더", "shape": "flap", "jpy": 120000, "st": "사용감 있음", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2104102535106_LL.jpg"},
+  {"id": "2101220028688", "s": "B", "ko": "트리오 메신저 모노그램 이클립스", "ja": "トリオ メッセンジャー モノグラム エクリプス", "code": "M69443", "kind": "숄더", "shape": "flap", "jpy": 340000, "st": "양호", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2101220028688_LL.jpg"},
+  {"id": "2101219996554", "s": "B", "ko": "몽수리 NM PM 모노그램", "ja": "モンスリ NM PM モノグラム", "code": "M45515", "kind": "백팩", "shape": "backpack", "jpy": 370000, "st": "양호", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2101219996554_LL.jpg"},
+  {"id": "2101220126728", "s": "B", "ko": "아마존", "ja": "アマゾン", "code": "M45236", "kind": "숄더", "shape": "flap", "jpy": 85000, "st": "사용감 있음", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2101220126728_LL.jpg"},
+  {"id": "2101220056001", "s": "B", "ko": "LV×NBA 소프트 트렁크 폰박스", "ja": "LV × NBA ソフトトランク フォーンボックス", "code": "M80102", "kind": "범백", "shape": "bum", "jpy": 150000, "st": "사용감 있음", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2101220056001_LL.jpg"},
+  {"id": "2101220131074", "s": "B", "ko": "바티뇰 베르티칼", "ja": "バティニョール ヴェルティカル", "code": "M51153", "kind": "토트", "shape": "tote", "jpy": 150000, "st": "사용감 있음", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2101220131074_LL.jpg"},
+  {"id": "2101220126247", "s": "B", "ko": "갈리에라 PM 모노그램", "ja": "ガリエラPM モノグラム", "code": "M56382", "kind": "숄더", "shape": "flap", "jpy": 190000, "st": "양호", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2101220126247_LL.jpg"},
+  {"id": "2101220129910", "s": "B", "ko": "LV 에어로그램 패스트라인 웨어러블 월렛", "ja": "LVアエログラム ファストライン ウェアブル ウォレット", "code": "M82367", "kind": "숄더", "shape": "flap", "jpy": 280000, "st": "양호", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2101220129910_LL.jpg"},
+  {"id": "2120900135522", "s": "B", "ko": "쿠상 PM", "ja": "クッサンPM", "code": "M57792", "kind": "2way", "shape": "dome", "jpy": 280000, "st": "양호", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2120900135522_LL.jpg"},
+  {"id": "2101220094409", "s": "B", "ko": "아마존 모노그램", "ja": "アマゾン モノグラム", "code": "M45236", "kind": "숄더", "shape": "flap", "jpy": 130000, "st": "양호", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2101220094409_LL.jpg"},
+  {"id": "2101220094362", "s": "B", "ko": "몽수리 MM 모노그램", "ja": "モンスリMM モノグラム", "code": "M51136", "kind": "백팩", "shape": "backpack", "jpy": 140000, "st": "사용감 있음", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2101220094362_LL.jpg"},
+  {"id": "2101220099602", "s": "B", "ko": "비바 시테 PM 모노그램", "ja": "ヴィバシテPM モノグラム", "code": "M51165", "kind": "숄더", "shape": "flap", "jpy": 130000, "st": "사용감 있음", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2101220099602_LL.jpg"},
+  {"id": "2101220097592", "s": "B", "ko": "스티머 메신저", "ja": "スティーマー メッセンジャー", "code": "M57307", "kind": "숄더", "shape": "flap", "jpy": 320000, "st": "양호", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2101220097592_LL.jpg"},
+  {"id": "2101220099428", "s": "B", "ko": "벨에어 모노그램", "ja": "ベルエア モノグラム", "code": "M51122", "kind": "핸드", "shape": "dome", "jpy": 160000, "st": "사용감 있음", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2101220099428_LL.jpg"},
+  {"id": "2101220099619", "s": "B", "ko": "카바 보부르", "ja": "カバ ボブール", "code": "M53013", "kind": "토트", "shape": "tote", "jpy": 140000, "st": "양호", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2101220099619_LL.jpg"},
+  {"id": "2101219859187", "s": "B", "ko": "스피디 30 다미에 아주르", "ja": "スピーディ30 ダミエアズール", "code": "N41533", "kind": "핸드", "shape": "dome", "jpy": 160000, "st": "양호", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2101219859187_LL.jpg"},
+  {"id": "2118700090875", "s": "B", "ko": "도핀 NV MM", "ja": "ドーフィーヌ NV MM", "code": "M56141", "kind": "숄더", "shape": "flap", "jpy": 300000, "st": "양호", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2118700090875_LL.jpg"},
+  {"id": "2101220020804", "s": "B", "ko": "나빌리오 다미에 아주르", "ja": "ナヴィグリオ ダミエアズール", "code": "N51189", "kind": "숄더", "shape": "flap", "jpy": 90000, "st": "사용감 있음", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2101220020804_LL.jpg"},
+  {"id": "2120900133498", "s": "B", "ko": "폴드 미 파우치", "ja": "フォールド ミーポーチ", "code": "M80874", "kind": "숄더", "shape": "flap", "jpy": 180000, "st": "양호", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2120900133498_LL.jpg"},
+  {"id": "2101220044565", "s": "B", "ko": "네버풀 MM", "ja": "ネヴァーフルMM", "code": "M40156", "kind": "토트", "shape": "tote", "jpy": 240000, "st": "양호", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2101220044565_LL.jpg"},
+  {"id": "2101219992600", "s": "B", "ko": "삭 플라 다미에 에벤", "ja": "サックプラ ダミエエベヌ", "code": "N51140", "kind": "토트", "shape": "tote", "jpy": 110000, "st": "양호", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2101219992600_LL.jpg"},
+  {"id": "2101220029937", "s": "B", "ko": "포팽쿠르 오", "ja": "ポパンクール オ", "code": "M40007", "kind": "토트", "shape": "tote", "jpy": 140000, "st": "사용감 있음", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2101220029937_LL.jpg"},
+  {"id": "2101220020248", "s": "B", "ko": "바뱅 GM 모노그램", "ja": "ヴァヴァンGM モノグラム", "code": "M51170", "kind": "토트", "shape": "tote", "jpy": 160000, "st": "양호", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2101220020248_LL.jpg"},
+  {"id": "2101220020446", "s": "B", "ko": "네오노에", "ja": "ネオノエ", "code": "M44021", "kind": "숄더", "shape": "flap", "jpy": 290000, "st": "양호", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2101220020446_LL.jpg"},
+  {"id": "2101220035211", "s": "B", "ko": "몽수리 MM", "ja": "モンスリMM", "code": "M51136", "kind": "백팩", "shape": "backpack", "jpy": 200000, "st": "양호", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2101220035211_LL.jpg"},
+  {"id": "2101220017644", "s": "B", "ko": "미니 소프트 트렁크 레인보우", "ja": "ミニ ソフトトランク レインボー", "code": "M30351", "kind": "숄더", "shape": "flap", "jpy": 260000, "st": "양호", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2101220017644_LL.jpg"},
+  {"id": "2101220030865", "s": "B", "ko": "갈리에라 PM", "ja": "ガリエラPM", "code": "M56382", "kind": "숄더", "shape": "flap", "jpy": 200000, "st": "양호", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2101220030865_LL.jpg"},
+  {"id": "2101219959061", "s": "B", "ko": "포쉐트 펠리시", "ja": "ポシェット フェリシー", "code": "M61276", "kind": "숄더", "shape": "flap", "jpy": 180000, "st": "양호", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2101219959061_LL.jpg"},
+  {"id": "2101219927176", "s": "B", "ko": "몽토르괴유 PM", "ja": "モントルグイユPM", "code": "M95565", "kind": "숄더", "shape": "flap", "jpy": 130000, "st": "사용감 있음", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2101219927176_LL.jpg"},
+  {"id": "2101219910116", "s": "B", "ko": "미니 몽수리 모노그램", "ja": "ミニモンスリ モノグラム", "code": "M51137", "kind": "백팩", "shape": "backpack", "jpy": 180000, "st": "사용감 있음", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2101219910116_LL.jpg"},
+  {"id": "2120300054904", "s": "B", "ko": "네버풀 PM", "ja": "ネヴァーフルPM", "code": "M40155", "kind": "토트", "shape": "tote", "jpy": 230000, "st": "양호", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2120300054904_LL.jpg"},
+  {"id": "2120300054539", "s": "B", "ko": "에바", "ja": "エヴァ", "code": "M95567", "kind": "2way", "shape": "dome", "jpy": 130000, "st": "사용감 있음", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2120300054539_LL.jpg"},
+  {"id": "2101219995762", "s": "B", "ko": "블루아", "ja": "ブロワ", "code": "M51221", "kind": "숄더", "shape": "flap", "jpy": 190000, "st": "양호", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2101219995762_LL.jpg"},
+  {"id": "2101219995724", "s": "B", "ko": "카바 보부르", "ja": "カバ ボブール", "code": "N52006", "kind": "토트", "shape": "tote", "jpy": 180000, "st": "양호", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2101219995724_LL.jpg"},
+  {"id": "2101219858494", "s": "B", "ko": "토레스 PM 모노그램 마카사르", "ja": "トーレスPM モノグラムマカサー", "code": "M40635", "kind": "숄더", "shape": "flap", "jpy": 210000, "st": "양호", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2101219858494_LL.jpg"},
+  {"id": "2120300050661", "s": "B", "ko": "트로카데로 웨어러블 월렛", "ja": "トロカデロ ウェアラブル ウォレット", "code": "M14058", "kind": "숄더", "shape": "flap", "jpy": 200000, "st": "양호", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2120300050661_LL.jpg"},
+  {"id": "2101219939520", "s": "B", "ko": "제로니모스", "ja": "ジェロニモス", "code": "N51994", "kind": "범백", "shape": "bum", "jpy": 90000, "st": "사용감 있음", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2101219939520_LL.jpg"},
+  {"id": "2101219931203", "s": "B", "ko": "쁘띠 삭 플라", "ja": "プティット サックプラ", "code": "M80167", "kind": "2way", "shape": "dome", "jpy": 160000, "st": "양호", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2101219931203_LL.jpg"},
+  {"id": "2101219922300", "s": "B", "ko": "키폴 45 모노그램", "ja": "キーポル45 モノグラム", "code": "M41428", "kind": "보스턴", "shape": "boston", "jpy": 170000, "st": "양호", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2101219922300_LL.jpg"},
+  {"id": "2101219887401", "s": "B", "ko": "몽수리 MM", "ja": "モンスリMM", "code": "M51136", "kind": "백팩", "shape": "backpack", "jpy": 180000, "st": "사용감 있음", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2101219887401_LL.jpg"},
+  {"id": "2120300051415", "s": "B", "ko": "네버풀 PM", "ja": "ネヴァーフルPM", "code": "M40155", "kind": "토트", "shape": "tote", "jpy": 200000, "st": "양호", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2120300051415_LL.jpg"},
+  {"id": "2101219918273", "s": "B", "ko": "바티뇰 오리종탈", "ja": "バティニョール オリゾンタル", "code": "M51154", "kind": "숄더", "shape": "flap", "jpy": 160000, "st": "사용감 있음", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2101219918273_LL.jpg"},
+  {"id": "2101219911120", "s": "B", "ko": "브루클린 MM", "ja": "ブルックリンMM", "code": "N51211", "kind": "숄더", "shape": "flap", "jpy": 100000, "st": "양호", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2101219911120_LL.jpg"},
+  {"id": "2118400236269", "s": "B", "ko": "뮤제트", "ja": "ミュゼット", "code": "M51256", "kind": "숄더", "shape": "flap", "jpy": 100000, "st": "사용감 있음", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2118400236269_LL.jpg"},
+  {"id": "2104102504805", "s": "B", "ko": "범백 보스포르", "ja": "バム ボスフォール", "code": "M40108", "kind": "범백", "shape": "bum", "jpy": 150000, "st": "사용감 있음", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2104102504805_LL.jpg"},
+  {"id": "2118800161536", "s": "B", "ko": "페가스 45", "ja": "ぺガス45", "code": "N23293", "kind": "캐리어", "shape": "trunk", "jpy": 200000, "st": "양호", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2118800161536_LL.jpg"},
+  {"id": "132858775", "s": "R", "ko": "에피 사블롱 누아르", "ja": "エピ サブロン ノワール", "code": "", "kind": "", "shape": "dome", "jpy": 159500, "st": "A급", "img": ""},
+  {"id": "163674423", "s": "R", "ko": "스피디 반둘리에 25 바이컬러 앙프렝트", "ja": "スピーディ・バンドリエール25 バイカラー アンプラント", "code": "", "kind": "", "shape": "boston", "jpy": 264000, "st": "AB급·스트랩 없음", "img": ""},
+  {"id": "163974921", "s": "R", "ko": "모노그램 스피디 30", "ja": "モノグラム スピーディ30", "code": "", "kind": "", "shape": "boston", "jpy": 159500, "st": "AB급", "img": ""},
+  {"id": "163974989", "s": "R", "ko": "모노그램 엘립스 MM", "ja": "モノグラム エリプスMM", "code": "", "kind": "", "shape": "dome", "jpy": 169400, "st": "A급·핸들 얼룩", "img": ""},
+  {"id": "164829783", "s": "R", "ko": "다미에 두오모", "ja": "ダミエ ドゥオモ", "code": "", "kind": "", "shape": "dome", "jpy": 169400, "st": "A급", "img": ""},
+  {"id": "164829855", "s": "R", "ko": "에피 재스민", "ja": "エピ ジャスミン", "code": "", "kind": "", "shape": "dome", "jpy": 146300, "st": "A급·변색", "img": ""},
+];
 const OUTLET = [
   {"brand": "셀린느", "ko": "벨트백 나노", "place": "기사라즈", "was": 407000, "lo": 325600, "hi": 325600, "kind": "bag", "date": "2026-07", "src": "https://brandrevalue.com/rnm/bag-celine-article926"},
   {"brand": "셀린느", "ko": "미니 숄더백", "place": "기사라즈", "was": 511500, "lo": 409200, "hi": 409200, "kind": "bag", "date": "2026-07", "src": "https://brandrevalue.com/rnm/bag-celine-article926"},
@@ -1091,7 +1352,7 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":
 const KEY = "enbigyo-wish";
 let wish = new Set();
 try { wish = new Set(JSON.parse(localStorage.getItem(KEY)) || []); } catch {}
-let tab = "all", kind = "", wishOnly = false;
+let tab = "all", kind = "", shop = "", wishOnly = false;
 const PKEY = "enbigyo-price";
 let mine_ = {};
 try { mine_ = JSON.parse(localStorage.getItem(PKEY)) || {}; } catch {}
@@ -1259,22 +1520,53 @@ function outletCard(o) {
     <div class="ja">${esc(o.date)} 기준</div><div class="links"><a href="${esc(o.src)}" target="_blank" rel="noopener">출처 보기 ↗</a></div></article>`;
 }
 
+const NEWP = Object.fromEntries(PRODUCTS.filter(p => p.brand === "lv").map(p => [p.code, p]));
+const flat = s => s.toLowerCase().replace(/[\s·・-]/g, "");
+for (const u of USED) u.key = flat([u.ko, u.ja, u.code, u.kind, u.st, u.id, STORES[u.s].n].join(" "));
+$("shops").innerHTML = Object.values(STORES).map(v => `<li><b>${v.n}</b>${v.a}<br>${v.t ? `<a href="tel:${v.t}">${v.t}</a><br>` : ""}${v.h}</li>`).join("");
+function usedCard(u) {
+  const jp = yen(u) * (Number($("rate").value) || 0) / 100, w = jp + dutyFor([[jp, RULE.lowRate]]), y = v => "¥" + v.toLocaleString("ko-KR");
+  const nw = u.code && NEWP[u.code] && NEWP[u.code].jpy, url = esc(STORES[u.s].u(u.id)), off = nw ? Math.round((1 - u.jpy / nw) * 100) : 0;
+  return `<article class="card"><a class="thumb" href="${url}" target="_blank" rel="noopener" aria-label="${esc(u.ko)} 매장 페이지">${drawing({ ...u, brand: "lv", group: "w" })}
+      ${u.img ? `<img src="${esc(u.img)}" loading="lazy" referrerpolicy="no-referrer" alt="${esc(u.ko)}" onload="this.classList.add('on')" onerror="this.remove()">` : ""}</a>
+    <span class="brand">${esc(STORES[u.s].n)}</span><h3>${esc(u.ko)}</h3><div class="ja name">${esc(u.ja)}</div>
+    <div class="row"><span>중고</span><span class="v"><b>${y(u.jpy)}</b></span></div>
+    ${nw ? `<div class="row"><span>새 상품</span><span class="v">${y(nw)}${off > 0 ? `<span class="good"><span class="pct">-${off}%</span></span>` : ""}</span></div>` : ""}
+    <div class="row gap"><span>원화${$("duty").checked ? "(세금 포함)" : ""}</span><span class="v">약 ${Math.round(w / 10000).toLocaleString("ko-KR")}만원</span></div>
+    <div class="ja">상태: ${esc(u.st || "매장 페이지 참고")}${u.code ? `<br>형번 <button type="button" class="code" data-code="${esc(u.code)}">${esc(u.code)}</button>` : ""}<br>상품번호 ${esc(u.id)}</div>
+    <div class="links"><a href="${url}" target="_blank" rel="noopener">매장 페이지 ↗</a></div></article>`;
+}
+function renderUsed(btn) {
+  const q = $("q").value.trim().split(/\s+/).map(flat).filter(Boolean), max = Number($("umax").value), sort = $("usort").value;
+  const all = USED.filter(u => (!max || u.jpy <= max) && (!$("ugrade").value || /^(양호|A급)/.test(u.st)) && q.every(w => u.key.includes(w)));
+  $("kinds").innerHTML = [["", "모든 매장"], ...Object.entries(STORES).map(([k, v]) => [k, v.n])].map(([k, t]) => btn("data-shop", k, shop === k, t, all.filter(u => !k || u.s === k).length)).join("");
+  const l = all.filter(u => !shop || u.s === shop).sort((a, b) => sort === "name" ? a.ko.localeCompare(b.ko, "ko") || a.jpy - b.jpy : sort === "high" ? b.jpy - a.jpy : a.jpy - b.jpy);
+  $("grid").innerHTML = l.map(usedCard).join("");
+  $("empty").hidden = l.length > 0; $("summary").hidden = true;
+  const p = l.map(u => u.jpy), y = v => "¥" + v.toLocaleString("ko-KR");
+  $("count").textContent = l.length ? `중고 루이비통 ${l.length}점 · ${y(Math.min(...p))}부터 ${y(Math.max(...p))}까지` : "중고 루이비통 0점";
+}
+
 function render() {
   const outlet = tab === "outlet" && !wishOnly;
-  $("outinfo").hidden = !outlet; $("kinds").hidden = $("sortbar").hidden = $("bothbox").hidden = outlet;
+  $("outinfo").hidden = !outlet; $("kinds").hidden = outlet;
+  const used = tab === "used" && !wishOnly;
+  $("usedinfo").hidden = $("usedbar").hidden = !used; $("sortbar").hidden = $("bothbox").hidden = outlet || used;
+  $("kinds").setAttribute("aria-label", used ? "매장" : "가방 종류");
   const sex = $("sex").value, q = $("q").value.trim().toLowerCase();
   const inKind = (p, k) => !k || k.split(" ").includes(p.shape);
   // 브랜드·종류 개수는 나머지 조건을 적용한 뒤 센다
   const base = PRODUCTS.filter(p => (!wishOnly || wish.has(p.id)) && (!sex || (p.group === sex || !p.group)) && (!$("both").checked || saving(p) != null)
     && [BRANDS[p.brand], p.ko, p.ja, p.code].join(" ").toLowerCase().includes(q));
-  const inBrand = (p, b) => b === "all" || p.brand === b || b === "outlet";
+  const inBrand = (p, b) => b === "all" || p.brand === b || b === "outlet" || b === "used";
   const btn = (attr, id, on, t, n) => `<button type="button" ${attr}="${esc(id)}" aria-pressed="${on}">${esc(t)} <small>${n}</small></button>`;
-  $("tabs").innerHTML = [["all", "전체"], ...Object.entries(BRANDS)].map(([id, t]) => btn("data-tab", id, tab === id, t, base.filter(p => inBrand(p, id) && inKind(p, kind)).length)).join("") + btn("data-tab", "outlet", tab === "outlet", "아울렛", OUTLET.length);
+  $("tabs").innerHTML = [["all", "전체"], ...Object.entries(BRANDS)].map(([id, t]) => btn("data-tab", id, tab === id, t, base.filter(p => inBrand(p, id) && inKind(p, kind)).length)).join("") + btn("data-tab", "outlet", tab === "outlet", "아울렛", OUTLET.length) + btn("data-tab", "used", tab === "used", "중고", USED.length);
   $("kinds").innerHTML = [["", "모든 종류"], ...KINDS].map(([id, t]) => [id, t, base.filter(p => inBrand(p, tab) && inKind(p, id)).length])
     .filter(([id, , n]) => n || !id || id === kind).map(([id, t, n]) => btn("data-kind", id, kind === id, t, n)).join("");
   $("wishTab").textContent = `♥ 찜 ${PRODUCTS.filter(p => wish.has(p.id)).length}`;
   $("wishTab").setAttribute("aria-pressed", wishOnly);
 
+  if (used) { renderUsed(btn); return; }
   if (outlet) {
     const l = OUTLET.filter(o => [o.brand, o.ko, o.place].join(" ").toLowerCase().includes(q));
     $("grid").innerHTML = l.map(outletCard).join("");
@@ -1301,10 +1593,11 @@ function render() {
   $("summary").innerHTML = `찜한 ${mine.length}개 · 일본 구매 합계 <b>${won(total)}</b>${noJp ? ` (일본 가격 없는 ${noJp}개 제외)` : ""}${$("duty").checked ? `<br>예상 세금 ${won(duty)} · 세금 포함 <b>${won(total + duty)}</b>` : ""}<br>한국 대비 ${won(Math.abs(saved))} ${saved >= 0 ? "절약" : "더 비쌈"}${mine.length - cmp.length ? ` (비교 못 한 ${mine.length - cmp.length}개 제외)` : ""}${cmp.some(isGuess) ? ` · 정확하지 않은 가격 ${cmp.filter(isGuess).length}개 포함` : ""}`;
 }
 
-$("tabs").onclick = e => { const b = e.target.closest("button"); if (b) { tab = b.dataset.tab; kind = ""; if (tab === "outlet") wishOnly = false; render(); } };
-$("kinds").onclick = e => { const b = e.target.closest("button"); if (b) { const x = $("kinds").scrollLeft; kind = b.dataset.kind; render(); $("kinds").scrollLeft = x; } };
+$("tabs").onclick = e => { const b = e.target.closest("button"); if (b) { tab = b.dataset.tab; kind = ""; if (tab === "outlet" || tab === "used") wishOnly = false; render(); } };
+$("kinds").onclick = e => { const b = e.target.closest("button"); if (b) { const x = $("kinds").scrollLeft; if (b.dataset.shop != null) shop = b.dataset.shop; else kind = b.dataset.kind; render(); $("kinds").scrollLeft = x; } };
 $("wishTab").onclick = () => { wishOnly = !wishOnly; render(); };
 $("grid").onclick = e => {
+  const c = e.target.closest("[data-code]"); if (c) { $("q").value = c.dataset.code; shop = ""; render(); scrollTo(0, 0); return; }
   const k = e.target.closest("[data-pick]"); if (k) { openPicker(k.dataset.pick); return; }
   const x = e.target.closest(".del"); if (x) { delete photos[x.dataset.del]; render(); storePhoto(x.dataset.del, null); return; }
   const u = e.target.closest(".undo"); if (u) { const id = u.dataset.undo; delete mine_[id]; Object.assign(PRODUCTS.find(p => p.id === id), BASE[id]); saveMine(); render(); return; }
@@ -1331,16 +1624,17 @@ $("grid").onchange = e => {
   render();
 };
 ["q", "rate", "usd"].forEach(i => $(i).oninput = render);
-["sort", "sex", "tax", "duty", "declare", "both"].forEach(i => $(i).onchange = render);
-const SKEY = "enbigyo-set", SET = ["q", "sort", "sex", "rate", "usd", "tax", "duty", "declare", "both"];
+["sort", "sex", "tax", "duty", "declare", "both", "usort", "umax", "ugrade"].forEach(i => $(i).onchange = render);
+const SKEY = "enbigyo-set", SET = ["q", "sort", "sex", "rate", "usd", "tax", "duty", "declare", "both", "usort", "umax", "ugrade"];
 try {
   const v = JSON.parse(localStorage.getItem(SKEY)) || {};
   for (const i of SET) if (i in v) $(i).type === "checkbox" ? $(i).checked = v[i] : $(i).value = v[i];
   if ($("sort").selectedIndex < 0) $("sort").value = ""; // 없어진 정렬이 저장돼 있던 경우
-  if (v.tab === "all" || v.tab === "outlet" || v.tab in BRANDS) tab = v.tab;
+  if (v.tab === "all" || v.tab === "outlet" || v.tab === "used" || v.tab in BRANDS) tab = v.tab;
+  if (v.shop in STORES) shop = v.shop;
   if (KINDS.some(k => k[0] === v.kind)) kind = v.kind;
 } catch {}
-const keep = () => { try { localStorage.setItem(SKEY, JSON.stringify({ tab, kind, ...Object.fromEntries(SET.map(i => [i, $(i).type === "checkbox" ? $(i).checked : $(i).value])) })); } catch {} };
+const keep = () => { try { localStorage.setItem(SKEY, JSON.stringify({ tab, kind, shop, ...Object.fromEntries(SET.map(i => [i, $(i).type === "checkbox" ? $(i).checked : $(i).value])) })); } catch {} };
 document.addEventListener("input", keep); document.addEventListener("click", keep);
 render();
 loadPhotos();
