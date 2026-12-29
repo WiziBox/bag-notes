@@ -105,7 +105,7 @@ dialog .foot{display:flex;justify-content:space-between;align-items:center;gap:8
     <p><b>셀린느:</b> 고텐바·기사라즈에서 본 가격이고, 고베산다는 기간 한정 매장이에요. 가방은 보통 20~35% 할인이에요.</p>
     <p><b>구찌:</b> 고텐바·기사라즈(임시 매장)·가루이자와·고베산다 4곳. 2026년 11월 기사에서는 가방이 30% 정도 할인이라고 해요. 아래 구찌 가격은 2025년 글 하나에서 나온 대략적인 범위라 셀린느보다 덜 정확해요. 정가로 파는 상품도 섞여 있으니 가격표의 "No Discount"를 확인하세요.</p></div>
   <div class="notice" id="usedinfo" hidden><p><b>매장에 가기 전에 상품번호로 전화해서 확인하세요.</b> 우메다 매장 4곳의 온라인 재고에 있던 루이비통이고, 2026년 12월 29일 오후 기준이에요. 하나뿐인 물건이라 먼저 팔릴 수 있어요.</p>
-    <p>상태는 매장마다 매기는 기준이 달라요. 면세가 되는지는 매장에 물어보세요. "새 상품"은 형번이 같은 상품의 일본 공식몰 가격이에요. 카인드오루와 Raum은 사진 대신 종류만 나타낸 그림이 보이니, 실제 모습은 매장 페이지에서 확인하세요.</p>
+    <p>상태는 매장마다 매기는 기준이 달라요. 면세가 되는지는 매장에 물어보세요. "새 상품"은 형번이 같은 상품의 일본 공식몰 가격이에요. 사진이 안 나오면 종류만 나타낸 그림이 보여요.</p>
     <details><summary>매장 위치와 연말연시 영업시간</summary><ul class="shops" id="shops"></ul></details></div>
   <p class="count" id="count" role="status"></p>
   <div class="summary" id="summary" hidden></div>
@@ -138,25 +138,25 @@ const STORES = {
 };
 // 중고 루이비통: s 매장, jpy 매장 가격, st 매장이 매긴 상태
 const USED = [
-  {"id": "8005002181803", "s": "D", "ko": "LV 에어로그램 시티 키폴 누아르", "ja": "LVアエログラム シティキーポル ノワール", "code": "M59255", "kind": "숄더", "shape": "flap", "jpy": 165660, "st": "사용감·금구 색 벗겨짐", "img": ""},
-  {"id": "8006001551895", "s": "D", "ko": "도핀 MINI", "ja": "ドーフィーヌMINI", "code": "M45959", "kind": "숄더", "shape": "flap", "jpy": 198660, "st": "A급", "img": ""},
-  {"id": "8005002148240", "s": "D", "ko": "범백 보스포르", "ja": "バム ・ボスフォール", "code": "M40108", "kind": "범백", "shape": "bum", "jpy": 143660, "st": "가벼운 사용감", "img": ""},
-  {"id": "8005002147885", "s": "D", "ko": "모노그램 마카사르 조쉬 백팩", "ja": "モノグラム マカサー ジョッシュ", "code": "M41530", "kind": "", "shape": "dome", "jpy": 220660, "st": "", "img": ""},
-  {"id": "8005002148233", "s": "D", "ko": "맨해튼 GM", "ja": "マンハッタンGM", "code": "M40025", "kind": "핸드", "shape": "dome", "jpy": 165660, "st": "", "img": ""},
-  {"id": "8005002120345", "s": "D", "ko": "트리오 메신저", "ja": "トリオ・メッセンジャー", "code": "M28628", "kind": "숄더", "shape": "flap", "jpy": 308660, "st": "", "img": ""},
-  {"id": "8005002121571", "s": "D", "ko": "LV 프렌즈 소프트 트렁크 폰박스", "ja": "LVフレンズ ソフトトランク フォーンボックス", "code": "M80144", "kind": "숄더", "shape": "flap", "jpy": 154660, "st": "", "img": ""},
-  {"id": "8005002101979", "s": "D", "ko": "말리 반둘리에", "ja": "マルリーバンドリエール", "code": "M51828", "kind": "숄더", "shape": "flap", "jpy": 66660, "st": "", "img": ""},
-  {"id": "8005002071890", "s": "D", "ko": "모노그램 포쉐트 트윈 GM", "ja": "モノグラム ポシェットツインGM", "code": "M51852", "kind": "숄더", "shape": "flap", "jpy": 66660, "st": "내부 얼룩", "img": ""},
-  {"id": "8005002051625", "s": "D", "ko": "미에 디스토티드 시티 키폴", "ja": "ミエ ディストーテッド シティ キーポル", "code": "M57417", "kind": "숄더", "shape": "flap", "jpy": 253660, "st": "", "img": ""},
-  {"id": "8039001671454", "s": "D", "ko": "네버풀 GM 무라카미 MOCA 한정", "ja": "ネヴァーフルGM 村上隆 MOCA限定コレクション", "code": "M95561", "kind": "토트", "shape": "tote", "jpy": 319660, "st": "", "img": ""},
-  {"id": "8005002044825", "s": "D", "ko": "코스메틱 파우치", "ja": "ポシェット・コスメティックポーチ", "code": "N60024", "kind": "", "shape": "pouch", "jpy": 35860, "st": "", "img": ""},
-  {"id": "8005002023103", "s": "D", "ko": "렉싱턴 모노그램", "ja": "レキシントンモノグラム柄", "code": "M91010", "kind": "핸드", "shape": "dome", "jpy": 165660, "st": "", "img": ""},
-  {"id": "8039001603134", "s": "D", "ko": "네버풀 MM 패치스", "ja": "ネヴァーフルMM パッチーズ", "code": "M43988", "kind": "토트", "shape": "tote", "jpy": 198660, "st": "가죽 태닝·오염", "img": ""},
-  {"id": "8039001603196", "s": "D", "ko": "소뮈르 30", "ja": "ソミュール30", "code": "M42256", "kind": "숄더", "shape": "flap", "jpy": 72160, "st": "", "img": ""},
-  {"id": "8039001603004", "s": "D", "ko": "나일", "ja": "ナイル", "code": "M45244", "kind": "숄더", "shape": "flap", "jpy": 77660, "st": "", "img": ""},
-  {"id": "8039001602991", "s": "D", "ko": "마렐 백팩", "ja": "マレルサックアド", "code": "M51158", "kind": "숄더", "shape": "flap", "jpy": 88660, "st": "", "img": ""},
-  {"id": "8039001532656", "s": "D", "ko": "트루스 메이크업 파우치", "ja": "トゥルース メイクアップポーチ", "code": "N51982", "kind": "", "shape": "pouch", "jpy": 55660, "st": "", "img": ""},
-  {"id": "8005001966319", "s": "D", "ko": "LV 에어로그램 테이크오프 백팩", "ja": "LVアエログラム テイクオフ", "code": "M57079", "kind": "숄더", "shape": "flap", "jpy": 220660, "st": "", "img": ""},
+  {"id": "8005002181803", "s": "D", "ko": "LV 에어로그램 시티 키폴 누아르", "ja": "LVアエログラム シティキーポル ノワール", "code": "M59255", "kind": "숄더", "shape": "flap", "jpy": 165660, "st": "사용감·금구 색 벗겨짐", "img": "https://shop.kind.co.jp/cdn/shop/files/8005002181803_1_554f9f61-0405-437c-8089-62a9dfebe820.jpg?width=600"},
+  {"id": "8006001551895", "s": "D", "ko": "도핀 MINI", "ja": "ドーフィーヌMINI", "code": "M45959", "kind": "숄더", "shape": "flap", "jpy": 198660, "st": "A급", "img": "https://shop.kind.co.jp/cdn/shop/files/8006001551895_1.jpg?width=600"},
+  {"id": "8005002148240", "s": "D", "ko": "범백 보스포르", "ja": "バム ・ボスフォール", "code": "M40108", "kind": "범백", "shape": "bum", "jpy": 143660, "st": "가벼운 사용감", "img": "https://shop.kind.co.jp/cdn/shop/files/8005002148240_1_b977e97b-69a0-4751-ad1f-38dd860179f7.jpg?width=600"},
+  {"id": "8005002147885", "s": "D", "ko": "모노그램 마카사르 조쉬 백팩", "ja": "モノグラム マカサー ジョッシュ", "code": "M41530", "kind": "", "shape": "dome", "jpy": 220660, "st": "", "img": "https://shop.kind.co.jp/cdn/shop/files/8005002147885_1_24ed6e97-26c6-4269-bd3a-552854bc8507.jpg?width=600"},
+  {"id": "8005002148233", "s": "D", "ko": "맨해튼 GM", "ja": "マンハッタンGM", "code": "M40025", "kind": "핸드", "shape": "dome", "jpy": 165660, "st": "", "img": "https://shop.kind.co.jp/cdn/shop/files/8005002148233_1_dca9b916-7bfc-4777-9678-f95327a78d59.jpg?width=600"},
+  {"id": "8005002120345", "s": "D", "ko": "트리오 메신저", "ja": "トリオ・メッセンジャー", "code": "M28628", "kind": "숄더", "shape": "flap", "jpy": 308660, "st": "", "img": "https://shop.kind.co.jp/cdn/shop/files/8005002120345_1_b6d6a526-5f26-45e0-9bc4-01f1732f53ab.jpg?width=600"},
+  {"id": "8005002121571", "s": "D", "ko": "LV 프렌즈 소프트 트렁크 폰박스", "ja": "LVフレンズ ソフトトランク フォーンボックス", "code": "M80144", "kind": "숄더", "shape": "flap", "jpy": 154660, "st": "", "img": "https://shop.kind.co.jp/cdn/shop/files/8005002121571_1.jpg?width=600"},
+  {"id": "8005002101979", "s": "D", "ko": "말리 반둘리에", "ja": "マルリーバンドリエール", "code": "M51828", "kind": "숄더", "shape": "flap", "jpy": 66660, "st": "", "img": "https://shop.kind.co.jp/cdn/shop/files/8005002101979_1.jpg?width=600"},
+  {"id": "8005002071890", "s": "D", "ko": "모노그램 포쉐트 트윈 GM", "ja": "モノグラム ポシェットツインGM", "code": "M51852", "kind": "숄더", "shape": "flap", "jpy": 66660, "st": "내부 얼룩", "img": "https://shop.kind.co.jp/cdn/shop/files/8005002071890_1.jpg?width=600"},
+  {"id": "8005002051625", "s": "D", "ko": "미에 디스토티드 시티 키폴", "ja": "ミエ ディストーテッド シティ キーポル", "code": "M57417", "kind": "숄더", "shape": "flap", "jpy": 253660, "st": "", "img": "https://shop.kind.co.jp/cdn/shop/files/8005002051625_1.jpg?width=600"},
+  {"id": "8039001671454", "s": "D", "ko": "네버풀 GM 무라카미 MOCA 한정", "ja": "ネヴァーフルGM 村上隆 MOCA限定コレクション", "code": "M95561", "kind": "토트", "shape": "tote", "jpy": 319660, "st": "", "img": "https://shop.kind.co.jp/cdn/shop/files/8039001671454_1_7a44bcc6-cf67-4d17-867b-212a1f644b43.jpg?width=600"},
+  {"id": "8005002044825", "s": "D", "ko": "코스메틱 파우치", "ja": "ポシェット・コスメティックポーチ", "code": "N60024", "kind": "", "shape": "pouch", "jpy": 35860, "st": "", "img": "https://shop.kind.co.jp/cdn/shop/files/8005002044825_1.jpg?width=600"},
+  {"id": "8005002023103", "s": "D", "ko": "렉싱턴 모노그램", "ja": "レキシントンモノグラム柄", "code": "M91010", "kind": "핸드", "shape": "dome", "jpy": 165660, "st": "", "img": "https://shop.kind.co.jp/cdn/shop/files/8005002023103_1.jpg?width=600"},
+  {"id": "8039001603134", "s": "D", "ko": "네버풀 MM 패치스", "ja": "ネヴァーフルMM パッチーズ", "code": "M43988", "kind": "토트", "shape": "tote", "jpy": 198660, "st": "가죽 태닝·오염", "img": "https://shop.kind.co.jp/cdn/shop/files/8039001603134_1.jpg?width=600"},
+  {"id": "8039001603196", "s": "D", "ko": "소뮈르 30", "ja": "ソミュール30", "code": "M42256", "kind": "숄더", "shape": "flap", "jpy": 72160, "st": "", "img": "https://shop.kind.co.jp/cdn/shop/files/8039001603196_1.jpg?width=600"},
+  {"id": "8039001603004", "s": "D", "ko": "나일", "ja": "ナイル", "code": "M45244", "kind": "숄더", "shape": "flap", "jpy": 77660, "st": "", "img": "https://shop.kind.co.jp/cdn/shop/files/8039001603004_1.jpg?width=600"},
+  {"id": "8039001602991", "s": "D", "ko": "마렐 백팩", "ja": "マレルサックアド", "code": "M51158", "kind": "숄더", "shape": "flap", "jpy": 88660, "st": "", "img": "https://shop.kind.co.jp/cdn/shop/files/8039001602991_1_d10aa094-8a5e-4afd-9d2e-5eec78a0bc7b.jpg?width=600"},
+  {"id": "8039001532656", "s": "D", "ko": "트루스 메이크업 파우치", "ja": "トゥルース メイクアップポーチ", "code": "N51982", "kind": "", "shape": "pouch", "jpy": 55660, "st": "", "img": "https://shop.kind.co.jp/cdn/shop/files/8039001532656_1.jpg?width=600"},
+  {"id": "8005001966319", "s": "D", "ko": "LV 에어로그램 테이크오프 백팩", "ja": "LVアエログラム テイクオフ", "code": "M57079", "kind": "숄더", "shape": "flap", "jpy": 220660, "st": "", "img": "https://shop.kind.co.jp/cdn/shop/files/8005001966319_1.jpg?width=600"},
   {"id": "230-001-116-6879", "s": "K", "ko": "LV 에스칼 네오노에", "ja": "LVエスカル ネオ ノエ", "code": "M45126", "kind": "숄더", "shape": "flap", "jpy": 250000, "st": "A급", "img": "https://img.komehyo.jp/contents/images/goods/0bb/2300011166879_1_b.jpg"},
   {"id": "230-001-109-3946", "s": "K", "ko": "에피 그르넬 PM", "ja": "エピ グルネル PM", "code": "M53694", "kind": "", "shape": "dome", "jpy": 250000, "st": "A급", "img": "https://img.komehyo.jp/contents/images/goods/248/2300011093946_1_b.jpg"},
   {"id": "230-001-102-0270", "s": "K", "ko": "에피 데님 클뤼니 BB", "ja": "エピ デニム クリュニーBB", "code": "M51392", "kind": "", "shape": "dome", "jpy": 160000, "st": "A급", "img": "https://img.komehyo.jp/contents/images/goods/431/2300011020270_1_b.jpg"},
@@ -375,12 +375,12 @@ const USED = [
   {"id": "2118400236269", "s": "B", "ko": "뮤제트", "ja": "ミュゼット", "code": "M51256", "kind": "숄더", "shape": "flap", "jpy": 100000, "st": "사용감 있음", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2118400236269_LL.jpg"},
   {"id": "2104102504805", "s": "B", "ko": "범백 보스포르", "ja": "バム ボスフォール", "code": "M40108", "kind": "범백", "shape": "bum", "jpy": 150000, "st": "사용감 있음", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2104102504805_LL.jpg"},
   {"id": "2118800161536", "s": "B", "ko": "페가스 45", "ja": "ぺガス45", "code": "N23293", "kind": "캐리어", "shape": "trunk", "jpy": 200000, "st": "양호", "img": "https://www.brandoff-store.com/Contents/ProductImages/0/2118800161536_LL.jpg"},
-  {"id": "132858775", "s": "R", "ko": "에피 사블롱 누아르", "ja": "エピ サブロン ノワール", "code": "", "kind": "", "shape": "dome", "jpy": 159500, "st": "A급", "img": ""},
-  {"id": "163674423", "s": "R", "ko": "스피디 반둘리에 25 바이컬러 앙프렝트", "ja": "スピーディ・バンドリエール25 バイカラー アンプラント", "code": "", "kind": "", "shape": "boston", "jpy": 264000, "st": "AB급·스트랩 없음", "img": ""},
-  {"id": "163974921", "s": "R", "ko": "모노그램 스피디 30", "ja": "モノグラム スピーディ30", "code": "", "kind": "", "shape": "boston", "jpy": 159500, "st": "AB급", "img": ""},
-  {"id": "163974989", "s": "R", "ko": "모노그램 엘립스 MM", "ja": "モノグラム エリプスMM", "code": "", "kind": "", "shape": "dome", "jpy": 169400, "st": "A급·핸들 얼룩", "img": ""},
-  {"id": "164829783", "s": "R", "ko": "다미에 두오모", "ja": "ダミエ ドゥオモ", "code": "", "kind": "", "shape": "dome", "jpy": 169400, "st": "A급", "img": ""},
-  {"id": "164829855", "s": "R", "ko": "에피 재스민", "ja": "エピ ジャスミン", "code": "", "kind": "", "shape": "dome", "jpy": 146300, "st": "A급·변색", "img": ""},
+  {"id": "132858775", "s": "R", "ko": "에피 사블롱 누아르", "ja": "エピ サブロン ノワール", "code": "", "kind": "", "shape": "dome", "jpy": 159500, "st": "A급", "img": "https://baseec-img-mng.akamaized.net/images/item/origin/6ccd896b401ccc2668c2465ff5ba2469.jpg?im=Resize,width=600"},
+  {"id": "163674423", "s": "R", "ko": "스피디 반둘리에 25 바이컬러 앙프렝트", "ja": "スピーディ・バンドリエール25 バイカラー アンプラント", "code": "", "kind": "", "shape": "boston", "jpy": 264000, "st": "AB급·스트랩 없음", "img": "https://baseec-img-mng.akamaized.net/images/item/origin/5f8a16f2060cca4eed3dc40b3f3d03bf.jpg?im=Resize,width=600"},
+  {"id": "163974921", "s": "R", "ko": "모노그램 스피디 30", "ja": "モノグラム スピーディ30", "code": "", "kind": "", "shape": "boston", "jpy": 159500, "st": "AB급", "img": "https://baseec-img-mng.akamaized.net/images/item/origin/89a17a8dd61865b1c8e4c0316dc50bb6.jpg?im=Resize,width=600"},
+  {"id": "163974989", "s": "R", "ko": "모노그램 엘립스 MM", "ja": "モノグラム エリプスMM", "code": "", "kind": "", "shape": "dome", "jpy": 169400, "st": "A급·핸들 얼룩", "img": "https://baseec-img-mng.akamaized.net/images/item/origin/d81e554e59ec7352e0b5c825111f8143.jpg?im=Resize,width=600"},
+  {"id": "164829783", "s": "R", "ko": "다미에 두오모", "ja": "ダミエ ドゥオモ", "code": "", "kind": "", "shape": "dome", "jpy": 169400, "st": "A급", "img": "https://baseec-img-mng.akamaized.net/images/item/origin/11d4ae232c6af4edfd0b98bdb83b69a7.jpg?im=Resize,width=600"},
+  {"id": "164829855", "s": "R", "ko": "에피 재스민", "ja": "エピ ジャスミン", "code": "", "kind": "", "shape": "dome", "jpy": 146300, "st": "A급·변색", "img": "https://baseec-img-mng.akamaized.net/images/item/origin/c731ed8c344c459b0eef0b037268aabe.jpg?im=Resize,width=600"},
 ];
 const OUTLET = [
   {"brand": "셀린느", "ko": "벨트백 나노", "place": "기사라즈", "was": 407000, "lo": 325600, "hi": 325600, "kind": "bag", "date": "2026-07", "src": "https://brandrevalue.com/rnm/bag-celine-article926"},
