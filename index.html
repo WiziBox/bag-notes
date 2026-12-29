@@ -133,10 +133,10 @@ const TAX = 0.1; // 일본 소비세
 const RATES = { rl: 0.18, cdg: 0.18, ap: 0.10 };
 // 아울렛 목격 가격 (was: 정가, lo~hi: 아울렛 가격, 엔). 재고와 가격은 계속 바뀜
 const STORES = {
-  K: { n: "코메효 우메다점", a: "芝田2-2-1 OSAKA UK·GATE 1~3F", t: "06-6375-0388", h: "11:00~20:00, 12/31은 18:00까지, 1/1 휴무", u: i => `https://komehyo.jp/product/${i}/` },
-  B: { n: "브랜드오프 오사카우메다점", a: "芝田2-2-5", t: "06-6371-0333", h: "11:00~20:00, 12/31은 18:00까지, 1/1 휴무", u: i => `https://www.brandoff-store.com/Form/Product/ProductDetail.aspx?pid=${i}` },
-  D: { n: "카인드오루 우메다점", a: "茶屋町15-8 茶屋町ビル 1F", t: "06-6131-8377", h: "11:00~20:00, 12/31은 18:00까지, 1/1 휴무", u: i => `https://shop.kind.co.jp/products/${i}` },
-  R: { n: "Raum Vintage 루쿠아1100", a: "LUCUA1100 8F", t: "", h: "루쿠아 기준 12/31은 18:00까지, 1/1 휴관, 1/2는 10:30~20:30", u: i => `https://ibq.raumvintage.jp/items/${i}` },
+  K: { n: "코메효 우메다점", m: "KOMEHYO 梅田店 大阪市北区芝田2-2-1", a: "芝田2-2-1 OSAKA UK·GATE 1~3F", t: "06-6375-0388", h: "11:00~20:00, 12/31은 18:00까지, 1/1 휴무", u: i => `https://komehyo.jp/product/${i}/` },
+  B: { n: "브랜드오프 오사카우메다점", m: "ブランドオフ 大阪梅田店 芝田2-2-5", a: "芝田2-2-5", t: "06-6371-0333", h: "11:00~20:00, 12/31은 18:00까지, 1/1 휴무", u: i => `https://www.brandoff-store.com/Form/Product/ProductDetail.aspx?pid=${i}` },
+  D: { n: "카인드오루 우메다점", m: "カインドオル梅田店 大阪市北区茶屋町15-8", a: "茶屋町15-8 茶屋町ビル 1F", t: "06-6131-8377", h: "11:00~20:00, 12/31은 18:00까지, 1/1 휴무", u: i => `https://shop.kind.co.jp/products/${i}` },
+  R: { n: "Raum Vintage 루쿠아1100", m: "RAUM VINTAGE LUCUA1100 大阪", a: "LUCUA1100 8F", t: "06-4400-3860", h: "루쿠아 기준 12/31은 18:00까지, 1/1 휴관, 1/2는 10:30~20:30", u: i => `https://ibq.raumvintage.jp/items/${i}` },
 };
 // 중고: s 매장, brand 브랜드, jpy 매장 가격, st 매장이 매긴 상태
 const USED = [
@@ -1698,7 +1698,8 @@ let ubrand = "";
 const newOf = u => { const c = u.code.replace(/ /g, ""); return c && PRODUCTS.find(p => p.brand === u.brand && p.jpy && (p.code === c || u.brand === "gu" && c.length > 10 && p.code.startsWith(c))); };
 const flat = s => s.toLowerCase().replace(/[\s·・-]/g, "");
 for (const u of USED) u.nw = newOf(u)?.jpy, u.key = flat([UBRANDS[u.brand], u.ko, u.ja, u.code, u.kind, u.st, u.id, STORES[u.s].n].join(" "));
-$("shops").innerHTML = Object.values(STORES).map(v => `<li><b>${v.n}</b>${v.a}<br>${v.t ? `<a href="tel:${v.t}">${v.t}</a><br>` : ""}${v.h}</li>`).join("");
+const mapUrl = v => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(v.m);
+$("shops").innerHTML = Object.values(STORES).map(v => `<li><b>${v.n}</b>${v.a}<br>${v.t ? `<a href="tel:${v.t}">${v.t}</a><br>` : ""}${v.h}<br><a href="${esc(mapUrl(v))}" target="_blank" rel="noopener">구글 지도 ↗</a></li>`).join("");
 function usedCard(u) {
   const jp = yen(u) * (Number($("rate").value) || 0) / 100, w = jp + dutyFor([[jp, RULE.lowRate]]), y = v => "¥" + v.toLocaleString("ko-KR");
   const nw = u.nw, url = esc(STORES[u.s].u(u.id)), off = nw ? Math.round((1 - u.jpy / nw) * 100) : 0;
@@ -1709,7 +1710,7 @@ function usedCard(u) {
     ${nw ? `<div class="row"><span>새 상품</span><span class="v">${y(nw)}${off > 0 ? `<span class="good"><span class="pct">-${off}%</span></span>` : ""}</span></div>` : ""}
     <div class="row gap"><span>원화${$("duty").checked ? "(세금 포함)" : ""}</span><span class="v">약 ${Math.round(w / 10000).toLocaleString("ko-KR")}만원</span></div>
     <div class="ja">상태: ${esc(u.st || "매장 페이지 참고")}${u.code ? `<br>형번 <button type="button" class="code" data-code="${esc(u.code)}">${esc(u.code)}</button>` : ""}<br>상품번호 ${esc(u.id)}</div>
-    <div class="links"><a href="${url}" target="_blank" rel="noopener">매장 페이지 ↗</a></div></article>`;
+    <div class="links"><a href="${url}" target="_blank" rel="noopener">매장 ↗</a><a href="${esc(mapUrl(STORES[u.s]))}" target="_blank" rel="noopener">지도 ↗</a></div></article>`;
 }
 function renderUsed(btn) {
   const q = $("q").value.trim().split(/\s+/).map(flat).filter(Boolean), max = Number($("umax").value), sort = $("usort").value;
