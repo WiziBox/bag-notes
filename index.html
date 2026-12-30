@@ -69,12 +69,12 @@ dialog .foot{display:flex;justify-content:space-between;align-items:center;gap:8
 .links{margin-top:6px}.edit{font-size:13px;color:var(--sub);margin-top:4px}.edit summary{cursor:pointer;padding:4px 0}.edit label{color:var(--ink);padding:4px 0;border:0}
 [hidden]{display:none!important}.out{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:12px}.row s{color:var(--sub)}.out{min-width:0}.out .row{flex-wrap:wrap}.out .row .v{margin-left:auto}.out .row b{white-space:normal;overflow-wrap:anywhere}.brands+.chips[hidden]~.checks{margin-top:12px}
 .code{border:0;background:none;padding:4px 0;font-size:inherit;text-decoration:underline dotted;cursor:pointer}.shops{list-style:none;margin:8px 0;padding:0;display:grid;gap:8px 16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}.shops b{display:block}
-@media(max-width:560px){.brands{grid-template-columns:repeat(4,minmax(0,1fr))}.brands [data-tab=clip]{grid-column:span 2}.wrap{padding:16px 12px 60px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 10px}.row{font-size:13px;gap:4px}.row small{display:block}.brands button{font-size:13px;letter-spacing:-.4px;white-space:nowrap}.brands small{display:block;line-height:1.1}.card label input{width:92px;font-size:16px}.pct{margin:2px 0 0}.links a{font-size:12px;padding:7px 2px}.gap .v{font-size:12.5px}}
+@media(max-width:560px){.brands{grid-template-columns:repeat(4,minmax(0,1fr))}.brands [data-tab=clip],.brands [data-tab=bb]{grid-column:span 2}.wrap{padding:16px 12px 60px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 10px}.row{font-size:13px;gap:4px}.row small{display:block}.brands button{font-size:13px;letter-spacing:-.4px;white-space:nowrap}.brands small{display:block;line-height:1.1}.card label input{width:92px;font-size:16px}.pct{margin:2px 0 0}.links a{font-size:12px;padding:7px 2px}.gap .v{font-size:12.5px}}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header><h1>엔비교</h1><p>명품 가방, 랄프로렌, 꼼데가르송, 애플. 일본과 한국 중 어디가 싼지 비교해요. 교토와 도쿄 아오야마 중고 가방, 에르메스 클리퍼 시계도 모아 뒀어요.</p></header>
+  <header><h1>엔비교</h1><p>명품 가방, 랄프로렌, 꼼데가르송, 애플. 일본과 한국 중 어디가 싼지 비교해요. 교토와 도쿄 아오야마 중고 가방, 에르메스 클리퍼와 불가리 BB23SS 시계도 모아 뒀어요.</p></header>
   <div class="find"><input id="q" type="search" placeholder="상품명·품번 검색" aria-label="상품 검색"><button type="button" id="wishTab"></button></div>
   <div class="brands" id="tabs" role="group" aria-label="브랜드"></div>
   <div class="chips" id="cities" hidden role="group" aria-label="중고 매장 도시"></div>
@@ -118,6 +118,11 @@ dialog .foot{display:flex;justify-content:space-between;align-items:center;gap:8
   <div class="notice" id="clipinfo" hidden><p><b>에르메스 클리퍼 CL4.210:</b> 지름 24mm 스테인리스 쿼츠 시계예요. 2026년 12월 29일에 살 수 있던 것만 모았고, 하나뿐이라 먼저 팔릴 수 있어요. 가기 전에 상품번호로 재고를 확인하세요.</p>
     <p><b>고를 때:</b> 밴드가 금속이라 손목 둘레가 맞는지 먼저 보세요. 여기 모인 것 중에도 바늘 부식이나 유리 흠집이 있는 게 많으니 사진을 크게 보고, 전지 교체와 보증도 물어보세요.</p>
     <p><b>새로 나온 것 찾기:</b> <a href="https://kyoto-komaki.jp/search?q=CL4.210" target="_blank" rel="noopener">교토 고마키 ↗</a> · <a href="https://amorevintagejapan.com/search?q=CL4.210" target="_blank" rel="noopener">AMORE ↗</a> · <a href="https://komehyo.jp/" target="_blank" rel="noopener">코메효 ↗</a> · <a href="https://www.trefac.jp/" target="_blank" rel="noopener">트레팩 ↗</a>에서 "CL4.210"이나 "クリッパー"로 검색하세요. 고마키 검색에는 팔린 것도 섞여 나와요.</p></div>
+  <div class="notice" id="bbinfo" hidden><p><b>불가리 BB23SS:</b> 지름 23mm 스테인리스 쿼츠 시계예요. 2026년 12월 30일에 팔고 있던 것 중에서 골랐고, 하나뿐이라 먼저 팔릴 수 있어요. 가기 전에 상품번호로 재고를 확인하세요.</p>
+    <p><b>원래 가격:</b> 지금은 단종됐어요. 일본은 코메효가 적은 참고 정가가 440,000엔이고, 한국은 판매자들이 적은 단종 전 매장가가 470만원이에요. 불가리가 직접 밝힌 가격은 찾지 못했어요.</p>
+    <p><b>고를 때:</b> 손목 둘레를 먼저 보세요. 줄이기는 쉽지만 늘리는 링크는 이베이에서 2개에 20만~30만원이에요. BB23SSD로 적힌 것도 있는데, 코메효는 두 번호를 묶어서 팔아요. 정품인지는 판매 글로만 확인했어요.</p>
+    <p><b>세금:</b> 이베이는 한국에서 받을 때 관세 8%와 부가세 10%를 더한 추정이고, 한국 매물은 적힌 값 그대로예요.</p>
+    <p><b>새로 나온 것 찾기:</b> <a href="https://kyoto-komaki.jp/search?q=BB23SS" target="_blank" rel="noopener">교토 고마키 ↗</a> · <a href="https://komehyo.jp/search/?q=BB23SS" target="_blank" rel="noopener">코메효 ↗</a> · <a href="https://watchnian.com/shop/goods/search.aspx?search=x&amp;keyword=BB23SS" target="_blank" rel="noopener">워치니안 ↗</a> · <a href="https://search.rakuten.co.jp/search/mall/BB23SS/" target="_blank" rel="noopener">라쿠텐 ↗</a> · <a href="https://m.bunjang.co.kr/search/products?q=BB23SS" target="_blank" rel="noopener">번개장터 ↗</a> · <a href="https://www.daangn.com/kr/buy-sell/?search=BB23SS" target="_blank" rel="noopener">당근 ↗</a> · <a href="https://www.ebay.com/sch/i.html?_nkw=bvlgari+BB23SS&amp;_sop=15" target="_blank" rel="noopener">이베이 ↗</a></p></div>
   <p class="count" id="count" role="status"></p>
   <div class="summary" id="summary" hidden></div>
   <main class="grid" id="grid"></main>
@@ -3248,29 +3253,74 @@ const CLIPS = [
   {"id": "1033013137523038", "c": "etc", "n": "트레팩 주오린칸점 (가나가와)", "m": "トレファク 中央林間店", "t": "", "color": "블랙", "jpy": 99000, "wrist": 15, "st": "1주 보증. 오버홀 안 함", "visit": "", "url": "https://www.trefac.jp/store/1033013137523038/c4618277/", "img": "https://www.trefac.jp/image/item/1033013137523038/w384/1033013137523038_01_2647w.jpeg"},
   {"id": "1014012738294014", "c": "etc", "n": "트레팩 요코하마아오바점", "m": "トレファク 横浜青葉店", "t": "", "color": "실버", "jpy": 110000, "wrist": 15, "st": "1주 보증. 오버홀 안 함", "visit": "", "url": "https://www.trefac.jp/store/1014012738294014/c4622964/", "img": "https://www.trefac.jp/image/item/1014012738294014/w384/01_1728r.jpeg"},
 ];
-const CAREAS = { ky: "교토", tk: "도쿄", os: "오사카·고베", etc: "그 외 지역" };
+// 불가리 BB23SS 찾기: 위와 같고, 한국은 krw, 이베이는 usd. o 매장이 적은 형번, m이 없으면 온라인
+const BBS = [
+  {"id": "980401132", "c": "ky", "n": "교토 고마키", "m": "京の蔵小牧 四条烏丸店", "t": "0120-783-433", "color": "블랙", "jpy": 89980, "wrist": 14.5, "st": "잔흠집. 불가리 보증서 있음", "visit": "매장에 없어요. 2~3일 전에 문의하세요", "url": "https://kyoto-komaki.jp/products/980401132", "img": "https://kyoto-komaki.jp/cdn/shop/files/980401132-1_wm.jpg?width=600", "o": "BB23SS"},
+  {"id": "071101033", "c": "ky", "n": "교토 고마키", "m": "京の蔵小牧 四条烏丸店", "t": "0120-783-433", "color": "블랙", "jpy": 93500, "wrist": 15, "st": "4시 쪽 유리 가장자리에 작은 깨짐. 상자(일부 파손)·불가리 수리 보증서 있음", "visit": "매장에 없어요. 2~3일 전에 문의하세요", "url": "https://kyoto-komaki.jp/products/071101033", "img": "https://kyoto-komaki.jp/cdn/shop/files/71101033-1_wm.jpg?width=600", "o": "BB23SSD"},
+  {"id": "980401037", "c": "ky", "n": "교토 고마키", "m": "京の蔵小牧 四条烏丸店", "t": "0120-783-433", "color": "블랙", "jpy": 98780, "wrist": 15.5, "st": "베젤 잔흠집, 나머지는 빛에 비춰야 보이는 정도. 시계만. 3개월 보증", "visit": "매장에 없어요. 2~3일 전에 문의하세요", "url": "https://kyoto-komaki.jp/products/980401037", "img": "https://kyoto-komaki.jp/cdn/shop/files/980401037-1_wm.jpg?width=600", "o": "BB23SS"},
+  {"id": "980501102", "c": "ky", "n": "교토 고마키", "m": "京の蔵小牧 四条烏丸店", "t": "0120-783-433", "color": "블랙", "jpy": 98780, "wrist": 15, "st": "바늘 부식, 잔흠집. 시계만", "visit": "매장에 없어요. 2~3일 전에 문의하세요", "url": "https://kyoto-komaki.jp/products/980501102", "img": "https://kyoto-komaki.jp/cdn/shop/files/980501102-1_wm.jpg?width=600", "o": "BB23SS"},
+  {"id": "071207037", "c": "ky", "n": "교토 고마키", "m": "京の蔵小牧 四条烏丸店", "t": "0120-783-433", "color": "블랙", "jpy": 98780, "wrist": 15, "st": "유리 안쪽 깨짐과 유리 흠집. 상자 있음", "visit": "매장에 없어요. 2~3일 전에 문의하세요", "url": "https://kyoto-komaki.jp/products/071207037", "img": "https://kyoto-komaki.jp/cdn/shop/files/071207037-1_wm.jpg?width=600", "o": "BB23SSD"},
+  {"id": "070701110", "c": "ky", "n": "교토 고마키", "m": "京の蔵小牧 四条烏丸店", "t": "0120-783-433", "color": "블랙", "jpy": 98780, "wrist": 15, "st": "케이스 찍힘, 바늘이 조금 흐림. 시계만", "visit": "매장에 없어요. 2~3일 전에 문의하세요", "url": "https://kyoto-komaki.jp/products/070701110", "img": "https://kyoto-komaki.jp/cdn/shop/files/70701110-1_wm.jpg?width=600", "o": "BB23SSD"},
+  {"id": "071129034", "c": "ky", "n": "교토 고마키", "m": "京の蔵小牧 四条烏丸店", "t": "0120-783-433", "color": "블랙", "jpy": 107800, "wrist": 15.5, "st": "베젤·케이스 찍힘, 유리와 문자판 잔흠집, 밴드 약간 늘어남. 상자·불가리 보증서 있음", "visit": "매장에 없어요. 2~3일 전에 문의하세요", "url": "https://kyoto-komaki.jp/products/071129034", "img": "https://kyoto-komaki.jp/cdn/shop/files/071129034-1_wm.jpg?width=600", "o": "BB23SSD"},
+  {"id": "3061002690757313", "c": "tk", "n": "트레팩 하치오지점", "m": "トレファクスタイル 八王子店", "t": "042-620-2200", "color": "블랙", "jpy": 62700, "wrist": 18.5, "st": "곳곳에 흠집. 오버홀 안 함. 1주 보증", "visit": "도쿄 서쪽 끝이라 멀어요", "url": "https://www.trefac.jp/store/3061002690757313/c4639696/", "img": "https://www.trefac.jp/image/item/3061002690757313/w384/3061002690757313_01_3060w.jpeg", "o": "BB23SS"},
+  {"id": "ik-00-0756419", "c": "tk", "n": "워치니안 기타센주 마루이", "m": "ウォッチニアン買取専門店 北千住マルイ", "t": "03-6812-0320", "color": "블랙", "jpy": 76340, "wrist": 15.5, "st": "A급. 케이스에 흠집과 찍힘 많음. 보증서(번호 없음)·상자 있음. 1년 보증", "visit": "", "url": "https://watchnian.com/shop/g/gik-00-0756419/", "img": "https://watchnian.com/img/goods/L/ik-00-0756419-2.jpg", "o": "BB23SS"},
+  {"id": "ik-00-0768640", "c": "tk", "n": "워치니안 신주쿠 본점", "m": "ウォッチニアン 新宿本店", "t": "03-6457-7713", "color": "블랙", "jpy": 133650, "wrist": 15.5, "st": "A급. 1999년 보증서, 2017년 불가리 수리 기록 있음. 1년 보증", "visit": "", "url": "https://watchnian.com/shop/g/gik-00-0768640/", "img": "https://watchnian.com/img/goods/L/ik-00-0768640-2.jpg", "o": "BB23SSD"},
+  {"id": "ik-00-0764681", "c": "tk", "n": "워치니안 나카노 2호점", "m": "ウォッチニアン 中野2号店", "t": "03-5942-5901", "color": "블랙·다이아", "jpy": 169400, "wrist": 16.5, "st": "A급. 케이스·베젤 찍힘. 1년 보증", "visit": "", "url": "https://watchnian.com/shop/g/gik-00-0764681/", "img": "https://watchnian.com/img/goods/L/ik-00-0764681-2.jpg", "o": "BB23SS"},
+  {"id": "2351050010869", "c": "tk", "n": "OKURA 신주쿠역 동쪽 출구", "m": "OKURA おお蔵 新宿駅東口店", "t": "03-5362-7000", "color": "블랙", "jpy": 93500, "wrist": 15, "st": "흠집은 매장 페이지에서 확인. 10만 엔 미만이라 보증 없음", "visit": "", "url": "https://ec.wb-ookura.com/products/2351050010869", "img": "https://ec.wb-ookura.com/cdn/shop/files/2351050010869_1.jpg?width=600", "o": "BB23SS"},
+  {"id": "270-004-162-3524", "c": "tk", "n": "코메효 시부야", "m": "KOMEHYO SHIBUYA 渋谷", "t": "", "color": "블랙", "jpy": 100000, "wrist": 15, "st": "B급. 정비와 보증이 없는 할인가", "visit": "아오야마에서 가까워요", "url": "https://komehyo.jp/product/270-004-162-3524/", "img": "https://img.komehyo.jp/contents/images/goods/584/2700041623524_1_b.jpg", "o": "BB23SS"},
+  {"id": "270-004-416-2716", "c": "tk", "n": "코메효 시부야", "m": "KOMEHYO SHIBUYA 渋谷", "t": "", "color": "핑크 자개", "jpy": 200000, "wrist": 16, "st": "A급. 일본 한정판. 유리 코팅 흠집. 12개월 보증, 전지 교체·겉면 연마", "visit": "아오야마에서 가까워요", "url": "https://komehyo.jp/product/270-004-416-2716/", "img": "https://img.komehyo.jp/contents/images/goods/ad0/2700044162716_1_b.jpg", "o": "BB23SS"},
+  {"id": "230-001-011-0743", "c": "tk", "n": "코메효 시부야", "m": "KOMEHYO SHIBUYA 渋谷", "t": "", "color": "블루 자개·다이아", "jpy": 260000, "wrist": 14.5, "st": "A급. 밴드가 짧아요. 12개월 보증, 전지 교체·겉면 연마", "visit": "아오야마에서 가까워요", "url": "https://komehyo.jp/product/230-001-011-0743/", "img": "https://img.komehyo.jp/contents/images/goods/bc2/2300010110743_1_b.jpg", "o": "BB23SS"},
+  {"id": "230-001-056-8353", "c": "tk", "n": "코메효 신주쿠", "m": "KOMEHYO SHINJUKU 新宿", "t": "", "color": "그레이·다이아", "jpy": 400000, "wrist": 16.5, "st": "A급. 상자·보증서 있음. 12개월 보증, 전지 교체", "visit": "", "url": "https://komehyo.jp/product/230-001-056-8353/", "img": "https://img.komehyo.jp/contents/images/goods/e4c/2300010568353_1_b.jpg", "o": "BB23S 신형"},
+  {"id": "99880000003171", "c": "os", "n": "JJ컬렉션 기시와다점", "m": "JJコレクション 岸和田店 岸和田市下松町1-1-20", "t": "072-439-5757", "color": "블랙", "jpy": 38980, "wrist": 16, "st": "B급. 11시 쪽 유리 흠집, 바늘 부식", "visit": "난바보다 남쪽이라 멀어요. 전화로 재고와 영업일을 확인하세요", "url": "https://item.rakuten.co.jp/jjcollection/99880000003171/", "img": "https://shop.r10s.jp/jjcollection/cabinet/ts/26071/99880000003171_1.jpg", "o": "BB23SS"},
+  {"id": "ik-00-0766909", "c": "os", "n": "워치니안 신사이바시점", "m": "ウォッチニアン 心斎橋店", "t": "06-6786-8596", "color": "블랙", "jpy": 103510, "wrist": 15.5, "st": "A급. 유리 코팅 벗겨짐. 2006년 일본 구입 보증서·상자 있음. 1년 보증", "visit": "", "url": "https://watchnian.com/shop/g/gik-00-0766909/", "img": "https://watchnian.com/img/goods/L/ik-00-0766909-2.jpg", "o": "BB23SSD"},
+  {"id": "230-000-903-9895", "c": "etc", "n": "코메효 요코하마", "m": "KOMEHYO YOKOHAMA 横浜", "t": "", "color": "블랙", "jpy": 100000, "wrist": 15, "st": "B급. 정비와 보증이 없는 할인가", "visit": "", "url": "https://komehyo.jp/product/230-000-903-9895/", "img": "https://img.komehyo.jp/contents/images/goods/901/2300009039895_1_b.jpg", "o": "BB23SS"},
+  {"id": "230-000-441-4666", "c": "etc", "n": "코메효 요코하마", "m": "KOMEHYO YOKOHAMA 横浜", "t": "", "color": "블랙", "jpy": 240000, "wrist": 16.5, "st": "A급. 유리 흠집. 상자·보증서 있음. 12개월 보증", "visit": "", "url": "https://komehyo.jp/product/230-000-441-4666/", "img": "https://img.komehyo.jp/contents/images/goods/727/2300004414666_1_b.jpg", "o": "BB23S 신형"},
+  {"id": "100302050c700385", "c": "on", "n": "라쿠텐 원더프라이스", "m": "", "t": "", "color": "블랙", "jpy": 50830, "wrist": 14, "st": "B급. 유리·문자판·바늘은 깨끗함. 6개월 보증", "visit": "일본 주소로 배송, 1/5부터 도착", "url": "https://item.rakuten.co.jp/wonderprice/100302050c700385/", "img": "https://shop.r10s.jp/wonderprice/cabinet/item20260816/100302050c700385-1.jpg", "o": "BB23SS"},
+  {"id": "90351485", "c": "on", "n": "라쿠텐 PURPOSE", "m": "", "t": "", "color": "블랙", "jpy": 56800, "wrist": 13, "st": "유리·문자판 깨끗함, 밴드 잔흠집. 전지 교체. 6개월 보증", "visit": "일본 주소로 배송, 1/5부터 도착. 이베이 PURPOSE 매물과 상품번호가 같아요", "url": "https://item.rakuten.co.jp/purpose-inc/90351485/", "img": "https://shop.r10s.jp/purpose-inc/cabinet/ecsystem/img903514/90351485-01.jpg", "o": "BB23SS"},
+  {"id": "214-57052", "c": "on", "n": "라쿠텐 긴자 패리스", "m": "", "t": "", "color": "블랙", "jpy": 61500, "wrist": 13.5, "st": "AB급. 잔흠집, 밴드 약간 늘어남", "visit": "일본 주소로 배송, 1/5부터 도착", "url": "https://item.rakuten.co.jp/auc-ginzaparis/214-57052/", "img": "https://shop.r10s.jp/auc-ginzaparis/cabinet/item20240628/19-11-24_gp0189.jpg", "o": "BB23SS"},
+  {"id": "xxot8xpm9bb5", "c": "kr", "n": "당근", "m": "", "t": "", "color": "블랙", "krw": 720000, "wrist": null, "st": "3번 착용했다고 함. 보증서 분실, 배터리 교체 필요. 환불 안 됨", "visit": "", "url": "https://www.daangn.com/kr/buy-sell/%EB%B6%88%EA%B0%80%EB%A6%AC-bb23ss-%EC%A0%95%ED%92%88-%EC%97%AC%EC%84%B1%EC%8B%9C%EA%B3%84-xxot8xpm9bb5/", "img": "https://img.kr.gcp-karroter.net/origin/article/202612/b26fc16a-e934-4b8b-972e-d6239854ca5c.webp?q=95&s=600x600&t=inside&service=web-mixer", "o": "BB23SS"},
+  {"id": "b1d8eze5ms3y", "c": "kr", "n": "당근", "m": "", "t": "", "color": "블랙", "krw": 950000, "wrist": 15, "st": "배터리 교체·연마함. 고이비토 감정서 있음", "visit": "1/1부터 값을 올린다고 해요. 번개장터·중고나라보다 당근이 싸요", "url": "https://www.daangn.com/kr/buy-sell/%ED%95%A0%EC%9D%B8-%EB%B6%88%EA%B0%80%EB%A6%AC-bb23ss-%EC%97%AC%EC%84%B1%EC%9A%A9-%EC%86%90%EB%AA%A9%EC%8B%9C%EA%B3%84-dh036b-b1d8eze5ms3y/", "img": "https://img.kr.gcp-karroter.net/origin/article/202612/82f796dc-dc6d-43e0-98f9-06bcd6cc7fad.webp?q=95&s=600x600&t=inside&service=web-mixer", "o": "BB23SS"},
+  {"id": "h4x7r99dj98o", "c": "kr", "n": "당근", "m": "", "t": "", "color": "블랙·다이아", "krw": 1590000, "wrist": null, "st": "보증서 있음", "visit": "", "url": "https://www.daangn.com/kr/buy-sell/%EB%B6%88%EA%B0%80%EB%A6%AC-%EB%8B%A4%EC%9D%B4%EC%95%84%EC%8B%9C%EA%B3%84-%EC%97%AC%EC%84%B1%EC%9A%A9-h4x7r99dj98o/", "img": "https://img.kr.gcp-karroter.net/origin/article/202509/0231a9cb13325f7734fcbe4f5403d3502c1b978eadb9cbf6eb17f5b4d2633384_0.webp?q=95&s=600x600&t=inside&service=web-mixer", "o": "BB23SS"},
+  {"id": "450738211", "c": "kr", "n": "번개장터 샤샤중고명품", "m": "", "t": "", "color": "블랙", "krw": 820000, "wrist": 17, "st": "시계만. 가벼운 사용감", "visit": "", "url": "https://m.bunjang.co.kr/products/450738211", "img": "https://media.bunjang.co.kr/product/450738211_1_1795154830_w360.jpg", "o": "BB23SS"},
+  {"id": "438403414", "c": "kr", "n": "번개장터 Belmong", "m": "", "t": "", "color": "블랙", "krw": 880000, "wrist": 15.3, "st": "시계만. 배터리 교체·세척함. 환불 안 됨", "visit": "당근에도 같은 값에 있어요", "url": "https://m.bunjang.co.kr/products/438403414", "img": "https://media.bunjang.co.kr/product/438403414_1_1798104269_w360.jpg", "o": "BB23SS"},
+  {"id": "449970730", "c": "kr", "n": "번개장터 에코티크 (대구)", "m": "", "t": "", "color": "블랙", "krw": 930000, "wrist": 15.2, "st": "잔흠집. 시계만", "visit": "", "url": "https://m.bunjang.co.kr/products/449970730", "img": "https://media.bunjang.co.kr/product/449970730_1_1796799497_w360.jpg", "o": "BB23SS"},
+  {"id": "439978048", "c": "kr", "n": "번개장터", "m": "", "t": "", "color": "블랙", "krw": 1060000, "wrist": 16, "st": "자연스러운 사용감. 케이스·책자 있음", "visit": "", "url": "https://m.bunjang.co.kr/products/439978048", "img": "https://media.bunjang.co.kr/product/439978048_1_1791956425_w360.jpg", "o": "BB23SS"},
+  {"id": "445855625", "c": "kr", "n": "번개장터 개인 판매자", "m": "", "t": "", "color": "블랙·다이아", "krw": 1300000, "wrist": 15, "st": "겉면 연마함. 불가리 상자 있음", "visit": "판매자 후기가 아직 없어요", "url": "https://m.bunjang.co.kr/products/445855625", "img": "https://media.bunjang.co.kr/product/445855625_1_1797544992_w360.jpg", "o": "BB23SS"},
+  {"id": "431100383", "c": "kr", "n": "번개장터 오르피제", "m": "", "t": "", "color": "블랙", "krw": 1380000, "wrist": 14, "st": "성능 점검함. 매장 보증서", "visit": "한남·강남 매장에서도 팔아요", "url": "https://m.bunjang.co.kr/products/431100383", "img": "https://media.bunjang.co.kr/product/431100383_1_1789205459_w360.jpg", "o": "BB23SS"},
+  {"id": "430472955", "c": "kr", "n": "번개장터 에코티크 (대구)", "m": "", "t": "", "color": "블랙", "krw": 1590000, "wrist": 16, "st": "잔흠집. 시계만", "visit": "", "url": "https://m.bunjang.co.kr/products/430472955", "img": "https://media.bunjang.co.kr/product/430472955_1_1789011441_w360.jpg", "o": "BB23SS 신형"},
+  {"id": "217384953", "c": "kr", "n": "중고나라", "m": "", "t": "", "color": "블랙", "krw": 1050000, "wrist": 16.5, "st": "잔흠집. 배터리 교체·점검함. 시계만", "visit": "손목 둘레는 여분 링크를 끼웠을 때예요", "url": "https://web.joongna.com/product/217384953", "img": "https://img2.joongna.com/cafe-article-data/live/2025/08/12/1114245945/1754999928227_000_UmsMw_main.jpg?impolicy=thumb", "o": "BB23SS"},
+  {"id": "377722999976", "c": "eb", "n": "Trend Gallery Japan", "m": "", "t": "", "color": "블랙", "usd": 380.79, "wrist": null, "st": "11시 쪽 유리 흠집. 60일 무료 반품", "visit": "판매자 평점 99.8%", "url": "https://www.ebay.com/itm/377722999976", "img": "https://i.ebayimg.com/images/g/NVMAAeSw-YlrG4us/s-l500.jpg", "o": "BB23SS"},
+  {"id": "267851489319", "c": "eb", "n": "PURPOSE.JPN", "m": "", "t": "", "color": "블랙", "usd": 381.65, "wrist": null, "st": "30일 반품(반송비는 내가 냄)", "visit": "1/3까지 쉬어요. 손목 둘레가 이베이에는 15cm, 라쿠텐에는 13cm로 달라서 물어봐야 해요", "url": "https://www.ebay.com/itm/267851489319", "img": "https://i.ebayimg.com/images/g/HT0AAeSwtDBrA7NB/s-l500.jpg", "o": "BB23SS"},
+  {"id": "287285137340", "c": "eb", "n": "Mashiro's Store", "m": "", "t": "", "color": "블랙", "usd": 429.0, "wrist": null, "st": "사용감과 흠집. 60일 무료 반품", "visit": "판매자 평점 98.5%", "url": "https://www.ebay.com/itm/287285137340", "img": "https://i.ebayimg.com/images/g/zDAAAeSwcIBp5zPJ/s-l500.jpg", "o": "BB23SS"},
+  {"id": "206746548380", "c": "eb", "n": "Blueprint Films Japan", "m": "", "t": "", "color": "블랙", "usd": 470.0, "wrist": 16, "st": "11시 쪽 유리 흠집. 30일 무료 반품", "visit": "판매자 평점 98.6%", "url": "https://www.ebay.com/itm/206746548380", "img": "https://i.ebayimg.com/images/g/vPkAAeSwjh1rEuTY/s-l500.jpg", "o": "BB23SS"},
+];
+const CAREAS = { ky: "교토", tk: "도쿄", os: "오사카·고베", etc: "그 외 지역", on: "일본 온라인", kr: "한국", eb: "이베이" };
+const HUNT = { clip: { list: CLIPS, name: "클리퍼 CL4.210", words: "에르메스 클리퍼 CL4.210 クリッパー" }, bb: { list: BBS, name: "불가리 BB23SS", words: "불가리 불가리불가리 BB23SS BVLGARI ブルガリ" } };
+// 이베이는 한국으로 받을 때 관세 8%에 부가세 10%. 한국 매물은 세금 없음
+const huntWon = u => u.krw ?? (u.usd ? u.usd * (Number($("usd").value) || 0) : (u.c === "on" ? u.jpy : yen(u)) * (Number($("rate").value) || 0) / 100);
+const huntTax = u => u.krw ? 0 : u.usd ? ($("duty").checked ? huntWon(u) * .188 : 0) : dutyFor([[huntWon(u), RULE.lowRate]]);
 let carea = "", ccolor = "";
 function clipCard(u) {
-  const jp = yen(u) * (Number($("rate").value) || 0) / 100, w = jp + dutyFor([[jp, RULE.lowRate]]);
-  return `<article class="card"><a class="thumb" href="${esc(u.url)}" target="_blank" rel="noopener" aria-label="클리퍼 ${esc(u.color)} 매장 페이지"><svg viewBox="0 0 240 180" aria-hidden="true"><text x="120" y="96" text-anchor="middle" font-size="17" fill="#6b7080">시계</text></svg>
-      <img src="${esc(u.img)}" loading="lazy" referrerpolicy="no-referrer" alt="클리퍼 CL4.210 ${esc(u.color)}" onload="this.classList.add('on')" onerror="this.remove()"></a>
-    <span class="brand">${esc(CAREAS[u.c])} · ${esc(u.n)}</span><h3>클리퍼 CL4.210 ${esc(u.color)}</h3>
-    <div class="row"><span>중고</span><span class="v"><b>¥${u.jpy.toLocaleString("ko-KR")}</b></span></div>
-    <div class="row"><span>손목 둘레</span><span class="v">${u.wrist}cm까지</span></div>
-    <div class="row gap"><span>원화${$("duty").checked ? "(세금 포함)" : ""}</span><span class="v">약 ${Math.round(w / 10000).toLocaleString("ko-KR")}만원</span></div>
+  const w = huntWon(u) + huntTax(u), name = `${u.o ? "불가리 " + u.o : "클리퍼 CL4.210"} ${u.color}`;
+  return `<article class="card"><a class="thumb" href="${esc(u.url)}" target="_blank" rel="noopener" aria-label="${esc(name)} 판매 페이지"><svg viewBox="0 0 240 180" aria-hidden="true"><text x="120" y="96" text-anchor="middle" font-size="17" fill="#6b7080">시계</text></svg>
+      ${u.img ? `<img src="${esc(u.img)}" loading="lazy" referrerpolicy="no-referrer" alt="${esc(name)}" onload="this.classList.add('on')" onerror="this.remove()">` : ""}</a>
+    <span class="brand">${esc(CAREAS[u.c])} · ${esc(u.n)}</span><h3>${esc(name)}</h3>
+    <div class="row"><span>중고</span><span class="v"><b>${u.krw ? u.krw.toLocaleString("ko-KR") + "원" : u.usd ? "$" + u.usd.toFixed(2) : "¥" + u.jpy.toLocaleString("ko-KR")}</b></span></div>
+    <div class="row"><span>손목 둘레</span><span class="v">${u.wrist ? u.wrist + "cm까지" : "판매자에게 문의"}</span></div>
+    <div class="row gap"><span>원화${$("duty").checked && !u.krw ? "(세금 포함)" : ""}</span><span class="v">약 ${Math.round(w / 10000).toLocaleString("ko-KR")}만원</span></div>
     <div class="ja">${esc(u.st)}${u.visit ? `<br><b>${esc(u.visit)}</b>` : ""}${u.t ? `<br><a href="tel:${u.t}">${u.t}</a>` : ""}<br>상품번호 ${esc(u.id)}</div>
-    <div class="links"><a href="${esc(u.url)}" target="_blank" rel="noopener">매장 ↗</a><a href="${esc(mapUrl(u))}" target="_blank" rel="noopener">지도 ↗</a></div></article>`;
+    <div class="links"><a href="${esc(u.url)}" target="_blank" rel="noopener">${u.m ? "매장" : "판매 글"} ↗</a>${u.m ? `<a href="${esc(mapUrl(u))}" target="_blank" rel="noopener">지도 ↗</a>` : ""}</div></article>`;
 }
 function renderClips(btn) {
-  const q = $("q").value.trim().split(/\s+/).map(flat).filter(Boolean);
-  const all = CLIPS.filter(u => q.every(w => flat(["에르메스 클리퍼 CL4.210 クリッパー", u.color, u.n, CAREAS[u.c], u.id].join(" ")).includes(w)));
+  const h = HUNT[tab], q = $("q").value.trim().split(/\s+/).map(flat).filter(Boolean);
+  const all = h.list.filter(u => q.every(w => flat([h.words, u.o, u.color, u.n, CAREAS[u.c], u.id].join(" ")).includes(w)));
   const inA = u => !carea || u.c === carea, inC = u => !ccolor || u.color === ccolor;
-  $("careas").innerHTML = [["", "모든 지역"], ...Object.entries(CAREAS)].map(([k, t]) => btn("data-area", k, carea === k, t, all.filter(u => inC(u) && (!k || u.c === k)).length)).join("");
-  $("ccolors").innerHTML = ["", ...new Set(CLIPS.map(u => u.color))].map(k => btn("data-color", k, ccolor === k, k || "모든 색", all.filter(u => inA(u) && (!k || u.color === k)).length)).join("");
-  const l = all.filter(u => inA(u) && inC(u)).sort((a, b) => a.jpy - b.jpy), p = l.map(u => u.jpy);
+  $("careas").innerHTML = [["", "모든 지역"], ...Object.entries(CAREAS).filter(([k]) => h.list.some(u => u.c === k))].map(([k, t]) => btn("data-area", k, carea === k, t, all.filter(u => inC(u) && (!k || u.c === k)).length)).join("");
+  $("ccolors").innerHTML = ["", ...new Set(h.list.map(u => u.color))].map(k => btn("data-color", k, ccolor === k, k || "모든 색", all.filter(u => inA(u) && (!k || u.color === k)).length)).join("");
+  const l = all.filter(u => inA(u) && inC(u)).sort((a, b) => huntWon(a) + huntTax(a) - huntWon(b) - huntTax(b)), p = l.map(u => u.jpy), man = u => Math.round((huntWon(u) + huntTax(u)) / 10000).toLocaleString("ko-KR") + "만원";
   $("grid").innerHTML = l.map(clipCard).join("");
   $("empty").hidden = l.length > 0; $("summary").hidden = true;
-  $("count").textContent = `클리퍼 CL4.210 ${l.length}점` + (l.length ? ` · ¥${Math.min(...p).toLocaleString("ko-KR")}부터 ¥${Math.max(...p).toLocaleString("ko-KR")}까지` : "");
+  $("count").textContent = `${h.name} ${l.length}점` + (!l.length ? "" : p.every(Boolean) ? ` · ¥${Math.min(...p).toLocaleString("ko-KR")}부터 ¥${Math.max(...p).toLocaleString("ko-KR")}까지` : ` · 약 ${man(l[0])}부터 ${man(l.at(-1))}까지${$("duty").checked ? " (세금 포함)" : ""}`);
 }
 
 const UBRANDS = { lv: "루이비통", ce: "셀린느", gu: "구찌", he: "에르메스 시계" };
@@ -3312,9 +3362,9 @@ function renderUsed(btn) {
 
 function render() {
   const outlet = tab === "outlet" && !wishOnly;
-  const used = tab === "used" && !wishOnly, clip = tab === "clip" && !wishOnly;
+  const used = tab === "used" && !wishOnly, clip = tab in HUNT && !wishOnly;
   $("outinfo").hidden = !outlet; $("kinds").hidden = outlet || clip;
-  $("clipinfo").hidden = $("careas").hidden = $("ccolors").hidden = !clip;
+  $("careas").hidden = $("ccolors").hidden = !clip; $("clipinfo").hidden = !clip || tab !== "clip"; $("bbinfo").hidden = !clip || tab !== "bb";
   $("usedinfo").hidden = $("usedbar").hidden = $("cities").hidden = $("ubrands").hidden = !used; $("sortbar").hidden = $("bothbox").hidden = outlet || used || clip;
   $("kinds").setAttribute("aria-label", used ? "매장" : "가방 종류");
   const sex = $("sex").value, q = $("q").value.trim().toLowerCase();
@@ -3322,9 +3372,9 @@ function render() {
   // 브랜드·종류 개수는 나머지 조건을 적용한 뒤 센다
   const base = PRODUCTS.filter(p => (!wishOnly || wish.has(p.id)) && (!sex || (p.group === sex || !p.group)) && (!$("both").checked || saving(p) != null)
     && [BRANDS[p.brand], p.ko, p.ja, p.code].join(" ").toLowerCase().includes(q));
-  const inBrand = (p, b) => b === "all" || p.brand === b || b === "outlet" || b === "used" || b === "clip";
+  const inBrand = (p, b) => b === "all" || p.brand === b || b === "outlet" || b === "used" || b in HUNT;
   const btn = (attr, id, on, t, n) => `<button type="button" ${attr}="${esc(id)}" aria-pressed="${on}">${esc(t)} <small>${n}</small></button>`;
-  $("tabs").innerHTML = [["all", "전체"], ...Object.entries(BRANDS)].map(([id, t]) => btn("data-tab", id, tab === id, t, base.filter(p => inBrand(p, id) && inKind(p, kind)).length)).join("") + btn("data-tab", "outlet", tab === "outlet", "아울렛", OUTLET.length) + btn("data-tab", "used", tab === "used", "중고", USED.filter(inCity).length) + btn("data-tab", "clip", tab === "clip", "클리퍼 CL4.210", CLIPS.length);
+  $("tabs").innerHTML = [["all", "전체"], ...Object.entries(BRANDS)].map(([id, t]) => btn("data-tab", id, tab === id, t, base.filter(p => inBrand(p, id) && inKind(p, kind)).length)).join("") + btn("data-tab", "outlet", tab === "outlet", "아울렛", OUTLET.length) + btn("data-tab", "used", tab === "used", "중고", USED.filter(inCity).length) + btn("data-tab", "clip", tab === "clip", "클리퍼 CL4.210", CLIPS.length) + btn("data-tab", "bb", tab === "bb", "불가리 BB23SS", BBS.length);
   $("kinds").innerHTML = [["", "모든 종류"], ...KINDS].map(([id, t]) => [id, t, base.filter(p => inBrand(p, tab) && inKind(p, id)).length])
     .filter(([id, , n]) => n || !id || id === kind).map(([id, t, n]) => btn("data-kind", id, kind === id, t, n)).join("");
   $("wishTab").textContent = `♥ 찜 ${PRODUCTS.filter(p => wish.has(p.id)).length}`;
@@ -3358,7 +3408,7 @@ function render() {
   $("summary").innerHTML = `찜한 ${mine.length}개 · 일본 구매 합계 <b>${won(total)}</b>${noJp ? ` (일본 가격 없는 ${noJp}개 제외)` : ""}${$("duty").checked ? `<br>예상 세금 ${won(duty)} · 세금 포함 <b>${won(total + duty)}</b>` : ""}<br>한국 대비 ${won(Math.abs(saved))} ${saved >= 0 ? "절약" : "더 비쌈"}${mine.length - cmp.length ? ` (비교 못 한 ${mine.length - cmp.length}개 제외)` : ""}${cmp.some(isGuess) ? ` · 정확하지 않은 가격 ${cmp.filter(isGuess).length}개 포함` : ""}`;
 }
 
-$("tabs").onclick = e => { const b = e.target.closest("button"); if (b) { tab = b.dataset.tab; kind = ""; if (tab === "outlet" || tab === "used" || tab === "clip") wishOnly = false; render(); } };
+$("tabs").onclick = e => { const b = e.target.closest("button"); if (b) { tab = b.dataset.tab; kind = carea = ccolor = ""; if (tab === "outlet" || tab === "used" || tab in HUNT) wishOnly = false; render(); } };
 $("kinds").onclick = e => { const b = e.target.closest("button"); if (b) { const x = $("kinds").scrollLeft; if (b.dataset.shop != null) shop = b.dataset.shop; else kind = b.dataset.kind; render(); $("kinds").scrollLeft = x; } };
 $("cities").onclick = e => { const b = e.target.closest("button"); if (b) { city = b.dataset.city; shop = ""; render(); } };
 $("careas").onclick = e => { const b = e.target.closest("button"); if (b) { carea = b.dataset.area; render(); } };
@@ -3399,7 +3449,7 @@ try {
   const v = JSON.parse(localStorage.getItem(SKEY)) || {};
   for (const i of SET) if (i in v) $(i).type === "checkbox" ? $(i).checked = v[i] : $(i).value = v[i];
   if ($("sort").selectedIndex < 0) $("sort").value = ""; // 없어진 정렬이 저장돼 있던 경우
-  if (v.tab === "all" || v.tab === "outlet" || v.tab === "used" || v.tab === "clip" || v.tab in BRANDS) tab = v.tab;
+  if (v.tab === "all" || v.tab === "outlet" || v.tab === "used" || v.tab in HUNT || v.tab in BRANDS) tab = v.tab;
   if (v.shop in STORES) shop = v.shop;
   if (v.city in CITIES) city = v.city;
   if (v.ubrand in UBRANDS) ubrand = v.ubrand;
