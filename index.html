@@ -2611,10 +2611,11 @@ const JSHOPS = {
   as: ["ALLU 신주쿠점", "ALLU 新宿店", "", "1/1 12:00~18:00, 1/2부터 평소대로 열어요"],
   og: ["OKURA 긴자본점", "OKURA おお蔵 銀座本店", "03-5524-5850", "새해 시간은 확인하지 못했어요. 평소에는 1/1만 쉬어요"],
   ou: ["OKURA 우에노 오카치마치점", "OKURA おお蔵 上野御徒町店", "03-5817-4800", "새해 시간은 확인하지 못했어요. 평소에는 1/1만 쉬어요"],
+  yg: ["유키자키 긴자점", "銀座ゆきざき 東京都中央区銀座8-7-22", "03-3571-8020", "전국 매장 공용 재고라 먼저 전화해서 긴자로 옮겨 달라고 하세요. 1/2 10:30~18:00, 1/3 10:30~21:00, 1/4 10:30~새벽 2:00"],
   bg: ["브랜드오프 긴자본점", "ブランドオフ 銀座本店 東京都中央区銀座5-5-9", "03-6274-0039", "1/1만 쉬어요"],
 };
-const JURL = { k: i => `https://komehyo.jp/product/${i}/`, h: i => `https://housekihiroba.jp/shop/g/g${i}/`, a: i => `https://allu-official.com/jp/ja/market/items/${i}/`, o: i => `https://ec.wb-ookura.com/products/${i}`, b: i => `https://www.brandoff-store.com/Form/Product/ProductDetail.aspx?pid=${i}` };
-const JIMG = { h: p => `https://housekihiroba.jp/img/goods/L/${p}`, k: p => `https://img.komehyo.jp/contents/images/goods/${p}`, a: p => `https://image.nanboya.com/ALLU/${p}`, o: p => `https://cdn.shopify.com/s/files/1/0628/5456/2051/files/${p}&width=600`, b: p => `https://www.brandoff-store.com/Contents/ProductImages/0/${p}_LL.jpg` };
+const JURL = { y: i => `https://gc-yukizaki.jp/i/${i}`, k: i => `https://komehyo.jp/product/${i}/`, h: i => `https://housekihiroba.jp/shop/g/g${i}/`, a: i => `https://allu-official.com/jp/ja/market/items/${i}/`, o: i => `https://ec.wb-ookura.com/products/${i}`, b: i => `https://www.brandoff-store.com/Form/Product/ProductDetail.aspx?pid=${i}` };
+const JIMG = { y: p => `https://ec-image.gc-yukizaki.jp/1200/${p}`, h: p => `https://housekihiroba.jp/img/goods/L/${p}`, k: p => `https://img.komehyo.jp/contents/images/goods/${p}`, a: p => `https://image.nanboya.com/ALLU/${p}`, o: p => `https://cdn.shopify.com/s/files/1/0628/5456/2051/files/${p}&width=600`, b: p => `https://www.brandoff-store.com/Contents/ProductImages/0/${p}_LL.jpg` };
 const JWS = [
   ["230-000-414-0282","포멜라토","펜던트·참","ks",0,"포멜라토 펜던트·참",43000,null,"","실버. 상태 A","","05c/2300004140282_1_b.jpg"],
   ["661565001","포멜라토","펜던트·참","hh",0,"포멜라토 곰 펜던트",89800,null,"","스틸·옐로골드","","661565001_3c5d54ece941441ea819a1d98990d9c6.jpg"],
@@ -2625,7 +2626,9 @@ const JWS = [
   ["260-007-354-2339","포멜라토","펜던트·참","ks",0,"포멜라토 펜던트·참",250000,187000,"","18K 화이트골드. 상태 A","","fd9/2600073542339_1_b.jpg"],
   ["PMJ233","포멜라토","팔찌","hh",1,"포멜라토 폼폼닷 회색 자개·자개·다이아 팔찌",265000,341000,"16.5cm","로즈골드·로듐 코팅","PBC4030-O7WHR-DB0MP","PMJ233_93602a291fe04383af7c2512240f3f5e.jpg"],
   ["270-004-413-7899","포멜라토","펜던트·참","ks",0,"포멜라토 펜던트·참",270000,null,"","18K 핑크골드·옐로골드. 상태 A","","03f/2700044137899_1_b.jpg"],
-  ["230-000-639-8919","포멜라토","귀걸이","ks",0,"포멜라토 귀걸이",280000,null,"","18K 핑크골드·화이트골드. 페리도트·다이아. 상태 A. 뒷마개는 다른 회사 것","","16a/2300006398919_1_b.jpg"],
+  ["230-000-639-8919","포멜라토","귀걸이","ks",0,"포멜라토 귀걸이 (마마논마마로 보임)",280000,null,"","18K 핑크골드·화이트골드. 페리도트·다이아. 상태 A. 뒷마개는 다른 회사 것. 매장은 모델 이름을 적지 않았고, 사진 모양이 マーマノンマーマ와 같아요","","16a/2300006398919_1_b.jpg"],
+  ["J454116","포멜라토","반지","yg",0,"포멜라토 마마논마마 반지",298000,null,"12호","18K 화이트골드. 다이아. 2.2g. 상태 A. 정품 상자·보증서 있음. マーマノンマーマ","PAB8011_O2WHR_DB000","j454116-1.jpg"],
+  ["J408331","포멜라토","팔찌","yg",0,"포멜라토 마마논마마 팔찌",358000,null,"L","18K 핑크골드. 블루토파즈·다이아. 4.4g. 상태 A. 정품 상자·보증서 있음. マーマノンマーマ","B.B801/B907/OY","j408331-1.jpg"],
   ["230-000-684-4621","포멜라토","펜던트·참","ks",0,"포멜라토 퀸 펜던트·참",300000,null,"","18K 옐로골드·화이트골드. 다이아. 상태 A","","b1b/2300006844621_1_b.jpg"],
   ["PMJ008","포멜라토","반지","hh",1,"포멜라토 누도 클래식 레몬쿼츠 반지",309000,396000,"","로즈골드·화이트골드","PAA1100-O6000-000QL","PMJ008_a6af5bdf79ff4354a7e57ce108e3a749.jpg"],
   ["PMJ162","포멜라토","반지","hh",1,"포멜라토 누도 줄레 클래식 레몬쿼츠·크리소프레이즈 반지",309000,429000,"","로즈골드·화이트골드","PAA1100-O6000-SQLCP","PMJ162_5cf01c0c34a44ba6a9729ea879dcff7f.jpg"],
