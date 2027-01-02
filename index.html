@@ -69,7 +69,7 @@ dialog .foot{display:flex;justify-content:space-between;align-items:center;gap:8
 .links{margin-top:6px}.edit{font-size:13px;color:var(--sub);margin-top:4px}.edit summary{cursor:pointer;padding:4px 0}.edit label{color:var(--ink);padding:4px 0;border:0}
 [hidden]{display:none!important}.out{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:12px}.row s{color:var(--sub)}.out{min-width:0}.out .row{flex-wrap:wrap}.out .row .v{margin-left:auto}.out .row b{white-space:normal;overflow-wrap:anywhere}.brands+.chips[hidden]~.checks{margin-top:12px}
 .code{border:0;background:none;padding:4px 0;font-size:inherit;text-decoration:underline dotted;cursor:pointer}.shops{list-style:none;margin:8px 0;padding:0;display:grid;gap:8px 16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}.shops b{display:block}
-@media(max-width:560px){.brands{grid-template-columns:repeat(4,minmax(0,1fr))}.brands [data-tab=clip],.brands [data-tab=bb],.brands [data-tab=pair],.brands [data-tab=cg],.brands [data-tab=sw],.brands [data-tab=rec]{grid-column:span 2}.wrap{padding:16px 12px 60px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 10px}.row{font-size:13px;gap:4px}.row small{display:block}.brands button{font-size:13px;letter-spacing:-.4px;white-space:nowrap}.brands small{display:block;line-height:1.1}.card label input{width:92px;font-size:16px}.pct{margin:2px 0 0}.links a{font-size:12px;padding:7px 2px}.gap .v{font-size:12.5px}}
+@media(max-width:560px){.brands{grid-template-columns:repeat(4,minmax(0,1fr))}.brands [data-tab=clip],.brands [data-tab=bb],.brands [data-tab=pair],.brands [data-tab=sj],.brands [data-tab=cg],.brands [data-tab=sw],.brands [data-tab=rec]{grid-column:span 2}.wrap{padding:16px 12px 60px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 10px}.row{font-size:13px;gap:4px}.row small{display:block}.brands button{font-size:13px;letter-spacing:-.4px;white-space:nowrap}.brands small{display:block;line-height:1.1}.card label input{width:92px;font-size:16px}.pct{margin:2px 0 0}.links a{font-size:12px;padding:7px 2px}.gap .v{font-size:12.5px}}
   #more { display: block; margin: 20px auto; padding: 12px 24px; min-height: 44px; border: 1px solid currentColor; border-radius: 999px; background: none; color: inherit; font: inherit; cursor: pointer; }
   #more[hidden] { display: none; }
 </style>
@@ -7779,9 +7779,11 @@ const PAIRS = {
 const pairOf = u => Object.keys(PAIRS).find(k => PAIRS[k].s.includes(u.n));
 const isBB = u => BBS.includes(u), isSS = u => isBB(u) && u.o.includes("BB23SS");
 HUNT.pair = { list: [...CLIPS, ...BBS].filter(pairOf), name: "클리퍼+BB23SS", by: u => isSS(u) ? "불가리 BB23SS" : isBB(u) ? "불가리 BB23S 신형" : "에르메스 클리퍼", all: "두 시계 모두", areas: Object.fromEntries(Object.entries(PAIRS).map(([k, v]) => [k, v.t])), area: pairOf, areaAll: "모든 코스", words: "에르메스 클리퍼 クリッパー 불가리 BB23SS ブルガリ 매장 추천" };
+// 신주쿠 코스만 따로 보는 탭. 목록은 위 코스에서 그대로 가져온다
+HUNT.sj = { ...HUNT.pair, list: HUNT.pair.list.filter(u => pairOf(u) === "sj"), name: "신주쿠", areas: Object.fromEntries(PAIRS.sj.s.map(n => [n, n])), area: u => u.n, areaAll: "모든 매장" };
 const showPairs = () => {
   const n = (l, t) => l.length ? `${t} ${l.length}점` : "";
-  $("pairs").innerHTML = Object.entries(PAIRS).filter(([k]) => !carea || carea === k).map(([k, v]) => {
+  $("pairs").innerHTML = Object.entries(PAIRS).filter(([k]) => tab === "sj" ? k === "sj" : !carea || carea === k).map(([k, v]) => {
     const l = HUNT.pair.list.filter(u => pairOf(u) === k), c = x => [n(x.filter(u => !isBB(u)), "클리퍼"), n(x.filter(isSS), "BB23SS"), n(x.filter(u => isBB(u) && !isSS(u)), "BB23S 신형")].filter(Boolean).join(", ");
     return `<p><b>${esc(v.t)}: ${c(l)}</b><br>${esc(v.why)}<br>${v.s.map(name => { const x = l.filter(u => u.n === name); return x.length ? `<a href="${esc(mapUrl(x[0]))}" target="_blank" rel="noopener">${esc(name)}</a> ${c(x)}` : ""; }).filter(Boolean).join(" → ")}</p>`;
   }).join("");
@@ -11873,7 +11875,7 @@ function render() {
   const outlet = tab === "outlet" && !wishOnly;
   const used = tab === "used" && !wishOnly, clip = tab in HUNT && !wishOnly;
   $("outinfo").hidden = !outlet; $("chinfo").hidden = tab !== "ch" || wishOnly; $("kinds").hidden = outlet || clip;
-  $("careas").hidden = $("ccolors").hidden = $("cbys").hidden = !clip; $("cginfo").hidden = !clip || tab !== "cg"; $("swinfo").hidden = !clip || tab !== "sw"; $("recinfo").hidden = !clip || tab !== "rec"; $("jwinfo").hidden = !clip || tab !== "jw"; $("mxinfo").hidden = !clip || tab !== "mx"; $("clipinfo").hidden = !clip || tab !== "clip"; $("bbinfo").hidden = !clip || tab !== "bb"; $("pairinfo").hidden = !clip || tab !== "pair"; if (clip && tab === "pair") showPairs();
+  $("careas").hidden = $("ccolors").hidden = $("cbys").hidden = !clip; $("cginfo").hidden = !clip || tab !== "cg"; $("swinfo").hidden = !clip || tab !== "sw"; $("recinfo").hidden = !clip || tab !== "rec"; $("jwinfo").hidden = !clip || tab !== "jw"; $("mxinfo").hidden = !clip || tab !== "mx"; $("clipinfo").hidden = !clip || tab !== "clip"; $("bbinfo").hidden = !clip || tab !== "bb"; $("pairinfo").hidden = !clip || tab !== "pair" && tab !== "sj"; if (!$("pairinfo").hidden) showPairs();
   $("usedinfo").hidden = $("usedbar").hidden = $("ubrands").hidden = !used; $("sortbar").hidden = $("bothbox").hidden = outlet || used || clip;
   $("kinds").setAttribute("aria-label", used ? "매장" : "가방 종류");
   const sex = $("sex").value, q = $("q").value.trim().toLowerCase();
@@ -11883,7 +11885,7 @@ function render() {
     && [BRANDS[p.brand], p.ko, p.ja, p.code].join(" ").toLowerCase().includes(q));
   const inBrand = (p, b) => b === "all" || p.brand === b || b === "outlet" || b === "used" || b in HUNT;
   const btn = (attr, id, on, t, n) => `<button type="button" ${attr}="${esc(id)}" aria-pressed="${on}">${esc(t)} <small>${n}</small></button>`;
-  $("tabs").innerHTML = [["all", "전체"], ...Object.entries(BRANDS)].map(([id, t]) => btn("data-tab", id, tab === id, t, base.filter(p => inBrand(p, id) && inKind(p, kind)).length)).join("") + btn("data-tab", "outlet", tab === "outlet", "아울렛", OUTLET.length) + btn("data-tab", "used", tab === "used", "중고", USED.length) + btn("data-tab", "clip", tab === "clip", "에르메스 클리퍼", CLIPS.length) + btn("data-tab", "bb", tab === "bb", "불가리 BB23SS", BBS.length) + btn("data-tab", "pair", tab === "pair", "클리퍼+BB23SS 매장", HUNT.pair.list.length) + btn("data-tab", "cg", tab === "cg", "캐나다구스 2331WB", CGS.length) + btn("data-tab", "sw", tab === "sw", "세이코 SWFH148", SWS.length) + btn("data-tab", "rec", tab === "rec", "이건 어때요", RECS.length) + btn("data-tab", "jw", tab === "jw", "주얼리", JWS.length) + btn("data-tab", "mx", tab === "mx", "막스마라 코트", MXS.length);
+  $("tabs").innerHTML = [["all", "전체"], ...Object.entries(BRANDS)].map(([id, t]) => btn("data-tab", id, tab === id, t, base.filter(p => inBrand(p, id) && inKind(p, kind)).length)).join("") + btn("data-tab", "outlet", tab === "outlet", "아울렛", OUTLET.length) + btn("data-tab", "used", tab === "used", "중고", USED.length) + btn("data-tab", "clip", tab === "clip", "에르메스 클리퍼", CLIPS.length) + btn("data-tab", "bb", tab === "bb", "불가리 BB23SS", BBS.length) + btn("data-tab", "pair", tab === "pair", "클리퍼+BB23SS 매장", HUNT.pair.list.length) + btn("data-tab", "sj", tab === "sj", "신주쿠 시계", HUNT.sj.list.length) + btn("data-tab", "cg", tab === "cg", "캐나다구스 2331WB", CGS.length) + btn("data-tab", "sw", tab === "sw", "세이코 SWFH148", SWS.length) + btn("data-tab", "rec", tab === "rec", "이건 어때요", RECS.length) + btn("data-tab", "jw", tab === "jw", "주얼리", JWS.length) + btn("data-tab", "mx", tab === "mx", "막스마라 코트", MXS.length);
   $("kinds").innerHTML = [["", "모든 종류"], ...KINDS].map(([id, t]) => [id, t, base.filter(p => inBrand(p, tab) && inKind(p, id)).length])
     .filter(([id, , n]) => n || !id || id === kind).map(([id, t, n]) => btn("data-kind", id, kind === id, t, n)).join("");
   $("wishTab").textContent = `♥ 찜 ${PRODUCTS.filter(p => wish.has(p.id)).length}`;
