@@ -137,6 +137,9 @@ dialog .foot{display:flex;justify-content:space-between;align-items:center;gap:8
   <div class="notice" id="pairinfo" hidden><p><b>에르메스 클리퍼와 불가리 BB23SS를 같이 볼 수 있는 매장이에요.</b> 2027년 1월 2일 온라인 재고 기준이고, 아래 매장은 1/3과 1/4에 쉰다는 안내가 없었어요. 하나뿐인 물건이라 가기 전에 상품번호로 전화해 보세요.</p>
     <div id="pairs"></div>
     <p><b>손목 둘레:</b> 카드마다 적어 뒀어요. 금속 밴드라 줄이기는 쉬워도 늘리기는 어려우니 먼저 맞는지 보세요.</p></div>
+  <div class="notice" id="sjinfo" hidden><p><b>신주쿠 매장에 있는 것만 모았어요.</b> 가방, 시계, 주얼리, 코트예요. 클리퍼와 BB23SS는 2027년 1월 2일, 나머지는 2026년 12월 31일과 2027년 1월 1일에 본 온라인 재고예요. 먼저 팔릴 수 있으니 가기 전에 상품번호로 전화해 보세요.</p>
+    <p><b>클리퍼와 BB23SS 보는 순서</b></p><div id="sjpair"></div>
+    <details><summary>매장 위치와 여는 시간</summary><ul class="shops" id="sjshops"></ul></details></div>
   <div class="notice" id="cginfo" hidden><p><b>캐나다구스 2331WB:</b> 여성용 클레어 코트 블랙라벨이고 일본 정가는 ¥176,000이에요. 2026년 12월 31일에 본 공식 재고(전날 기준)라 가기 전에 전화해 보세요. 직영점에 XS와 S가 있는 색은 블랙뿐이었어요.</p>
     <p><b>한국 가격:</b> 온라인몰은 약 105만~167만원이었고, 공식 가격은 찾지 못했어요. 일본이 꼭 싸지는 않아요.</p>
     <p><b>세금:</b> 옷이라 면세 800달러를 뺀 금액의 18%로 계산한 추정이에요.</p>
@@ -7779,11 +7782,9 @@ const PAIRS = {
 const pairOf = u => Object.keys(PAIRS).find(k => PAIRS[k].s.includes(u.n));
 const isBB = u => BBS.includes(u), isSS = u => isBB(u) && u.o.includes("BB23SS");
 HUNT.pair = { list: [...CLIPS, ...BBS].filter(pairOf), name: "클리퍼+BB23SS", by: u => isSS(u) ? "불가리 BB23SS" : isBB(u) ? "불가리 BB23S 신형" : "에르메스 클리퍼", all: "두 시계 모두", areas: Object.fromEntries(Object.entries(PAIRS).map(([k, v]) => [k, v.t])), area: pairOf, areaAll: "모든 코스", words: "에르메스 클리퍼 クリッパー 불가리 BB23SS ブルガリ 매장 추천" };
-// 신주쿠 코스만 따로 보는 탭. 목록은 위 코스에서 그대로 가져온다
-HUNT.sj = { ...HUNT.pair, list: HUNT.pair.list.filter(u => pairOf(u) === "sj"), name: "신주쿠", areas: Object.fromEntries(PAIRS.sj.s.map(n => [n, n])), area: u => u.n, areaAll: "모든 매장" };
-const showPairs = () => {
+const pairHtml = key => {
   const n = (l, t) => l.length ? `${t} ${l.length}점` : "";
-  $("pairs").innerHTML = Object.entries(PAIRS).filter(([k]) => tab === "sj" ? k === "sj" : !carea || carea === k).map(([k, v]) => {
+  return Object.entries(PAIRS).filter(([k]) => !key || key === k).map(([k, v]) => {
     const l = HUNT.pair.list.filter(u => pairOf(u) === k), c = x => [n(x.filter(u => !isBB(u)), "클리퍼"), n(x.filter(isSS), "BB23SS"), n(x.filter(u => isBB(u) && !isSS(u)), "BB23S 신형")].filter(Boolean).join(", ");
     return `<p><b>${esc(v.t)}: ${c(l)}</b><br>${esc(v.why)}<br>${v.s.map(name => { const x = l.filter(u => u.n === name); return x.length ? `<a href="${esc(mapUrl(x[0]))}" target="_blank" rel="noopener">${esc(name)}</a> ${c(x)}` : ""; }).filter(Boolean).join(" → ")}</p>`;
   }).join("");
@@ -7808,20 +7809,22 @@ function clipCard(u) {
 }
 function renderClips(btn) {
   const h = HUNT[tab], q = $("q").value.trim().split(/\s+/).map(flat).filter(Boolean);
-  const all = h.list.filter(u => q.every(w => flat([h.words, JALIAS[u.jb], u.o, u.nm, u.why, u.g, u.z, h === HUNT.clip && h.by(u), u.color, u.n, CAREAS[u.c], u.id, u.code, u.jw && u.st].join(" ")).includes(w)));
+  const sj = h === HUNT.sj, max = sj ? Number($("umax").value) : 0, sort = sj ? $("usort").value : "", ck = h.sub || (u => u.color), nameOf = u => u.ko || u.nm || h.by(u);
+  const all = h.list.filter(u => (!max || u.jpy <= max) && q.every(w => (sj ? (u.key || "") + flat(SJ_BY.get(u).join(" ")) : "").includes(w) || flat([h.words, JALIAS[u.jb], u.o, u.nm, u.why, u.g, u.z, h === HUNT.clip && h.by(u), u.color, u.n, CAREAS[u.c], u.id, u.code, u.jw && u.st].join(" ")).includes(w)));
   const areas = h.areas || CAREAS, ak = h.area || (u => u.c);
-  const inA = u => !carea || [ak(u)].flat().includes(carea), inC = u => !ccolor || u.color === ccolor, inB = u => !cby || [h.by(u)].flat().includes(cby);
+  const inA = u => !carea || [ak(u)].flat().includes(carea), inC = u => !ccolor || ck(u) === ccolor, inB = u => !cby || [h.by(u)].flat().includes(cby);
   $("careas").innerHTML = [["", h.areaAll || "모든 지역"], ...Object.entries(areas).filter(([k]) => h.list.some(u => [ak(u)].flat().includes(k)))].map(([k, t]) => btn("data-area", k, carea === k, t, all.filter(u => inC(u) && inB(u) && (!k || [ak(u)].flat().includes(k))).length)).join("");
-  $("ccolors").innerHTML = ["", ...new Set(h.list.map(u => u.color))].map(k => btn("data-color", k, ccolor === k, k || h.colors || "모든 색", all.filter(u => inA(u) && inB(u) && (!k || u.color === k)).length).replace(">", ">" + dot(k))).join("");
+  const cs = new Set(h.list.filter(u => !sj || inB(u)).map(ck));
+  $("ccolors").innerHTML = ["", ...cs].map(k => btn("data-color", k, ccolor === k, k || h.colors || "모든 색", all.filter(u => inA(u) && inB(u) && (!k || ck(u) === k)).length).replace(">", ">" + dot(k))).join("");
   $("cbys").innerHTML = h.by ? ["", ...(h.bys || new Set(h.list.flatMap(h.by)))].map(k => btn("data-by", k, cby === k, k || h.all, all.filter(u => inA(u) && inC(u) && (!k || [h.by(u)].flat().includes(k))).length)).join("") : "";
-  $("cbys").hidden = !h.by; $("ccolors").hidden = new Set(h.list.map(u => u.color)).size < 2;
-  const l = all.filter(u => inA(u) && inC(u) && inB(u)).sort((a, b) => !(a.jpy || a.krw) - !(b.jpy || b.krw) || (h.last ? h.last(a) - h.last(b) : 0) || huntWon(a) + huntTax(a) - huntWon(b) - huntTax(b)), pl = l.filter(u => u.jpy || u.krw), p = pl.map(u => u.jpy), man = u => Math.round((huntWon(u) + huntTax(u)) / 10000).toLocaleString("ko-KR") + "만원";
-  const key = [tab, carea, ccolor, cby, q.join(" ")].join("|");
+  $("cbys").hidden = !h.by; $("ccolors").hidden = sj && !cby || cs.size < 2;
+  const l = all.filter(u => inA(u) && inC(u) && inB(u)).sort((a, b) => sort === "high" ? b.jpy - a.jpy : sort === "name" ? nameOf(a).localeCompare(nameOf(b), "ko") || a.jpy - b.jpy : sj ? a.jpy - b.jpy : !(a.jpy || a.krw) - !(b.jpy || b.krw) || (h.last ? h.last(a) - h.last(b) : 0) || huntWon(a) + huntTax(a) - huntWon(b) - huntTax(b)), pl = l.filter(u => u.jpy || u.krw), p = pl.map(u => u.jpy), man = u => Math.round((huntWon(u) + huntTax(u)) / 10000).toLocaleString("ko-KR") + "만원";
+  const key = [tab, carea, ccolor, cby, max, sort, q.join(" ")].join("|");
   if (key !== clipKey) { clipKey = key; clipMax = 120; }
-  $("grid").innerHTML = l.slice(0, clipMax).map(clipCard).join("");
+  $("grid").innerHTML = l.slice(0, clipMax).map(u => u.shape ? usedCard(u) : clipCard(u)).join("");
   moreBtn(l.length);
   $("empty").hidden = l.length > 0; $("summary").hidden = true;
-  $("count").textContent = `${h.name} ${l.length}${tab === "cg" || tab === "sw" ? "곳" : "점"}` + (!pl.length ? "" : p.every(Boolean) ? Math.min(...p) === Math.max(...p) ? ` · 모두 ¥${p[0].toLocaleString("ko-KR")}` : ` · ¥${Math.min(...p).toLocaleString("ko-KR")}부터 ¥${Math.max(...p).toLocaleString("ko-KR")}까지` : ` · 약 ${man(pl[0])}부터 ${man(pl.at(-1))}까지 ${wonNote()}`);
+  $("count").textContent = `${h.name} ${l.length.toLocaleString("ko-KR")}${tab === "cg" || tab === "sw" ? "곳" : "점"}` + (!pl.length ? "" : p.every(Boolean) ? Math.min(...p) === Math.max(...p) ? ` · 모두 ¥${p[0].toLocaleString("ko-KR")}` : ` · ¥${Math.min(...p).toLocaleString("ko-KR")}부터 ¥${Math.max(...p).toLocaleString("ko-KR")}까지` : ` · 약 ${man(pl[0])}부터 ${man(pl.at(-1))}까지 ${wonNote()}`);
 }
 
 // 샤넬·에르메스 가방: [상품번호, 매장, 0 샤넬 1 에르메스, 이름, 일본어, 형번, 종류, 가격, 상태, 사진]
@@ -11840,6 +11843,21 @@ const shopName = v => v.c === "yk" && !/요코하마|YOKOHAMA/.test(v.n) ? `${v.
 const newOf = u => { const c = u.code.replace(/ /g, ""); return c && PRODUCTS.find(p => p.brand === u.brand && p.jpy && (p.code === c || u.brand === "gu" && c.length > 10 && p.code.startsWith(c))); };
 const flat = s => s.toLowerCase().replace(/[\s·・-]/g, "");
 for (const u of USED) u.nw = newOf(u)?.jpy, u.key = flat([UBRANDS[u.brand], u.ko, u.ja, u.code, u.kind, u.st, u.id, STORES[u.s].n, CITIES[STORES[u.s].c]].join(" "));
+// 신주쿠 탭: 모든 중고·매장 목록에서 신주쿠 매장 것만. 새 목록을 만들면 여기에도 넣는다
+const SJ_FAR = { "트레팍스타일 와세다점": "신주쿠역이 아니라 와세다 쪽이에요", "트레팍스타일 메지로점": "신주쿠역이 아니라 메지로 쪽이에요" };
+const SJ_BY = new Map(), inSj = v => /신주쿠|新宿|SHINJUKU/.test(v.n + v.m);
+for (const [k, t] of [["clip", "에르메스 클리퍼"], ["bb", "불가리 BB23SS"], ["rec", "추천 시계"], ["sw", "세이코 SWFH148"], ["cg", "캐나다구스"]]) for (const u of HUNT[k].list) if (inSj(u)) SJ_BY.set(u, [t, HUNT[k].words, u.color]);
+for (const b of ["he", "lv", "gu", "ce", "ch", "hb"]) for (const u of USED) if (u.brand === b && inSj(STORES[u.s])) SJ_BY.set(u, [b === "he" ? UBRANDS.he : UBRANDS[b].split(" ")[0] + " 가방", "", b === "he" ? "" : u.kind]);
+for (const [k, t] of [["jw", "주얼리"], ["mx", "막스마라 코트"]]) for (const u of HUNT[k].list) if (inSj(u)) SJ_BY.set(u, [t, HUNT[k].words, k === "jw" ? u.jb : u.color]);
+const sjShop = u => u.shape ? STORES[u.s] : u, sjNames = [...new Set([...PAIRS.sj.s, ...[...SJ_BY.keys()].map(u => sjShop(u).n)])].sort((a, b) => (a in SJ_FAR) - (b in SJ_FAR));
+HUNT.sj = { list: [...SJ_BY.keys()], name: "신주쿠", words: "신주쿠", by: u => SJ_BY.get(u)[0], all: "전부", sub: u => SJ_BY.get(u)[2], colors: "전부", areas: Object.fromEntries(sjNames.map(n => [n, n])), area: u => sjShop(u).n, areaAll: "모든 매장" };
+const showSj = () => {
+  $("sjpair").innerHTML = pairHtml("sj");
+  $("sjshops").innerHTML = sjNames.map(n => {
+    const l = HUNT.sj.list.filter(u => sjShop(u).n === n).map(sjShop), t = l.find(v => v.t)?.t, v = l.reduce((a, b) => b.m.length > a.m.length ? b : a), h = l.map(x => x.h || x.visit).reduce((a, b) => b.length > a.length ? b : a);
+    return `<li><b>${esc(n)}</b>${SJ_FAR[n] ? SJ_FAR[n] + "<br>" : ""}${l.length.toLocaleString("ko-KR")}점<br>${t ? `<a href="tel:${t}">${t}</a><br>` : ""}${esc(h)}<br><a href="${esc(mapUrl(v))}" target="_blank" rel="noopener">구글 지도 ↗</a></li>`;
+  }).join("");
+};
 const mapUrl = v => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(v.m);
 const showShops = () => { $("shops").innerHTML = SHOPS.map(([, v]) => `<li><b>${shopName(v)}</b>${v.a}<br>${v.t ? `<a href="tel:${v.t}">${v.t}</a><br>` : ""}${v.h}<br><a href="${esc(mapUrl(v))}" target="_blank" rel="noopener">구글 지도 ↗</a></li>`).join(""); };
 const moreBtn = n => { $("more").hidden = n <= clipMax; $("more").textContent = `더 보기 (${Math.min(clipMax, n).toLocaleString("ko-KR")} / ${n.toLocaleString("ko-KR")})`; };
@@ -11875,8 +11893,8 @@ function render() {
   const outlet = tab === "outlet" && !wishOnly;
   const used = tab === "used" && !wishOnly, clip = tab in HUNT && !wishOnly;
   $("outinfo").hidden = !outlet; $("chinfo").hidden = tab !== "ch" || wishOnly; $("kinds").hidden = outlet || clip;
-  $("careas").hidden = $("ccolors").hidden = $("cbys").hidden = !clip; $("cginfo").hidden = !clip || tab !== "cg"; $("swinfo").hidden = !clip || tab !== "sw"; $("recinfo").hidden = !clip || tab !== "rec"; $("jwinfo").hidden = !clip || tab !== "jw"; $("mxinfo").hidden = !clip || tab !== "mx"; $("clipinfo").hidden = !clip || tab !== "clip"; $("bbinfo").hidden = !clip || tab !== "bb"; $("pairinfo").hidden = !clip || tab !== "pair" && tab !== "sj"; if (!$("pairinfo").hidden) showPairs();
-  $("usedinfo").hidden = $("usedbar").hidden = $("ubrands").hidden = !used; $("sortbar").hidden = $("bothbox").hidden = outlet || used || clip;
+  $("careas").hidden = $("ccolors").hidden = $("cbys").hidden = !clip; $("cginfo").hidden = !clip || tab !== "cg"; $("swinfo").hidden = !clip || tab !== "sw"; $("recinfo").hidden = !clip || tab !== "rec"; $("jwinfo").hidden = !clip || tab !== "jw"; $("mxinfo").hidden = !clip || tab !== "mx"; $("clipinfo").hidden = !clip || tab !== "clip"; $("bbinfo").hidden = !clip || tab !== "bb"; $("pairinfo").hidden = !clip || tab !== "pair"; if (!$("pairinfo").hidden) $("pairs").innerHTML = pairHtml(carea); $("sjinfo").hidden = !clip || tab !== "sj"; if (!$("sjinfo").hidden) showSj();
+  $("usedinfo").hidden = $("ubrands").hidden = !used; $("usedbar").hidden = !used && !(clip && tab === "sj"); $("ugrade").parentElement.hidden = !used; $("sortbar").hidden = $("bothbox").hidden = outlet || used || clip;
   $("kinds").setAttribute("aria-label", used ? "매장" : "가방 종류");
   const sex = $("sex").value, q = $("q").value.trim().toLowerCase();
   const inKind = (p, k) => !k || k.split(" ").includes(p.shape);
@@ -11885,7 +11903,7 @@ function render() {
     && [BRANDS[p.brand], p.ko, p.ja, p.code].join(" ").toLowerCase().includes(q));
   const inBrand = (p, b) => b === "all" || p.brand === b || b === "outlet" || b === "used" || b in HUNT;
   const btn = (attr, id, on, t, n) => `<button type="button" ${attr}="${esc(id)}" aria-pressed="${on}">${esc(t)} <small>${n}</small></button>`;
-  $("tabs").innerHTML = [["all", "전체"], ...Object.entries(BRANDS)].map(([id, t]) => btn("data-tab", id, tab === id, t, base.filter(p => inBrand(p, id) && inKind(p, kind)).length)).join("") + btn("data-tab", "outlet", tab === "outlet", "아울렛", OUTLET.length) + btn("data-tab", "used", tab === "used", "중고", USED.length) + btn("data-tab", "clip", tab === "clip", "에르메스 클리퍼", CLIPS.length) + btn("data-tab", "bb", tab === "bb", "불가리 BB23SS", BBS.length) + btn("data-tab", "pair", tab === "pair", "클리퍼+BB23SS 매장", HUNT.pair.list.length) + btn("data-tab", "sj", tab === "sj", "신주쿠 시계", HUNT.sj.list.length) + btn("data-tab", "cg", tab === "cg", "캐나다구스 2331WB", CGS.length) + btn("data-tab", "sw", tab === "sw", "세이코 SWFH148", SWS.length) + btn("data-tab", "rec", tab === "rec", "이건 어때요", RECS.length) + btn("data-tab", "jw", tab === "jw", "주얼리", JWS.length) + btn("data-tab", "mx", tab === "mx", "막스마라 코트", MXS.length);
+  $("tabs").innerHTML = [["all", "전체"], ...Object.entries(BRANDS)].map(([id, t]) => btn("data-tab", id, tab === id, t, base.filter(p => inBrand(p, id) && inKind(p, kind)).length)).join("") + btn("data-tab", "outlet", tab === "outlet", "아울렛", OUTLET.length) + btn("data-tab", "used", tab === "used", "중고", USED.length) + btn("data-tab", "clip", tab === "clip", "에르메스 클리퍼", CLIPS.length) + btn("data-tab", "bb", tab === "bb", "불가리 BB23SS", BBS.length) + btn("data-tab", "pair", tab === "pair", "클리퍼+BB23SS 매장", HUNT.pair.list.length) + btn("data-tab", "sj", tab === "sj", "신주쿠", HUNT.sj.list.length) + btn("data-tab", "cg", tab === "cg", "캐나다구스 2331WB", CGS.length) + btn("data-tab", "sw", tab === "sw", "세이코 SWFH148", SWS.length) + btn("data-tab", "rec", tab === "rec", "이건 어때요", RECS.length) + btn("data-tab", "jw", tab === "jw", "주얼리", JWS.length) + btn("data-tab", "mx", tab === "mx", "막스마라 코트", MXS.length);
   $("kinds").innerHTML = [["", "모든 종류"], ...KINDS].map(([id, t]) => [id, t, base.filter(p => inBrand(p, tab) && inKind(p, id)).length])
     .filter(([id, , n]) => n || !id || id === kind).map(([id, t, n]) => btn("data-kind", id, kind === id, t, n)).join("");
   $("wishTab").textContent = `♥ 찜 ${PRODUCTS.filter(p => wish.has(p.id)).length}`;
@@ -11922,7 +11940,7 @@ function render() {
 
 $("tabs").onclick = e => { const b = e.target.closest("button"); if (b) { tab = b.dataset.tab; kind = carea = ccolor = cby = ""; if (tab === "outlet" || tab === "used" || tab in HUNT) wishOnly = false; render(); } };
 $("kinds").onclick = e => { const b = e.target.closest("button"); if (b) { const x = $("kinds").scrollLeft; if (b.dataset.shop != null) shop = b.dataset.shop; else kind = b.dataset.kind; render(); $("kinds").scrollLeft = x; } };
-$("cbys").onclick = e => { const b = e.target.closest("button"); if (b) { cby = b.dataset.by; render(); } };
+$("cbys").onclick = e => { const b = e.target.closest("button"); if (b) { cby = b.dataset.by; if (tab === "sj") ccolor = ""; render(); } };
 $("more").onclick = () => { clipMax += 120; render(); };
 $("careas").onclick = e => { const b = e.target.closest("button"); if (b) { carea = b.dataset.area; render(); } };
 $("ccolors").onclick = e => { const b = e.target.closest("button"); if (b) { ccolor = b.dataset.color; render(); } };
